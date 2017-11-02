@@ -1,5 +1,0 @@
-This wiki contains only two pages:
-
- * [Running Stickless Exam Network Server, Ubuntu instructions](Tikuton-KTP-(Ubuntu))
- * [Running Stickless Exam Network Server, Windows instructions](Tikuton-KTP-(Windows))
-
