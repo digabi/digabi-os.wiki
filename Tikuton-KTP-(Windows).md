@@ -1,5 +1,7 @@
 # Windows (testattu: vagrant 2.0.0 & virtualbox 5.1.28)
 
+_Huom! Tässä neuvottu tikuttoman KTP:n asennus on testivaiheessa. Ohjeet on tarkoitettu tietotekniikan ammattilaisille. Lautakunta päättää vuoden 2018 alussa voiko tikutonta KTP:ta käyttää USB-tikkuihin perustuvan ratkaisun rinnalla jo kevään 2018 ylioppilaskokeissa._
+
 1. Lataa ja asenna (vaatii uudelleenkäynnistyksen) 64-bittinen Vagrant https://www.vagrantup.com/downloads.html ja Virtualbox https://www.virtualbox.org/wiki/Downloads
 1. Tee käyttäjän kotihakemiston alle hakemistot ktp-jako ja ktp
 1. Lataa tiedosto http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile ktp-hakemistoon
