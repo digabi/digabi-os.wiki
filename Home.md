@@ -1,6 +1,9 @@
-This wiki contains only three pages:
+## Tikuton KTP
 
- * [Running Stickless Exam Network Server, Ubuntu instructions](Tikuton-KTP-(Ubuntu))
- * [Running Stickless Exam Network Server, Windows instructions](Tikuton-KTP-(Windows))
- * [Using Stickless Exam Network Server](Tikuton-KTP-(käyttö))
+Nämä ohjeet liittyvät tikuttoman KTP:n testikäyttövaiheeseen loppuvuodesta 2017:
+
+ * [Tikuttoman KTP:n asennus ja käynnistys Ubuntulla](Tikuton-KTP-(Ubuntu))
+ * [Tikuttoman KTP:n asennus ja käynnistys Windowsilla](Tikuton-KTP-(Windows))
+ * [Loppukäyttäjän eli kokeen järjestäjän ohje](Tikuton-KTP-(käyttö))
+ * [FAQ ongelmatilanteiden varalta](Tikuton-KTP-(FAQ))
 
