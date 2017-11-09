@@ -22,4 +22,4 @@ Couldn't open file /xxx/yyy/ktp/base
 Tarkista, että ohjeiden mukaan kotihakemistoon (Linux: `~/ktp`, Windows: `C:\Users\yourusername\ktp`) tekemässä hakemistossa on tiedosto `Vagrantfile`. Varmimmin näet tämän antamalla komentoriviltä komennon `dir`. Jos tiedostoa ei ole, lataa se uudelleen asennusohjeen mukaisesti.
 
  * Jotkut selaimet lisäävät tiedoston perään itse päätteen `.txt`. Jos tiedoston perässä on tämä pääte, nimeä se uudelleen: `ren Vagrantfile.txt Vagrantfile`
- * Voit myös yrittää poistaa hakemiston `.vagrant`
+ * Voit myös yrittää poistaa hakemiston `.vagrant` alihakemistoineen: `del /s /q .vagrant`
