@@ -4,7 +4,7 @@ _Huom! Tässä neuvottu tikuttoman KTP:n asennus on testivaiheessa. Ohjeet on ta
 
 1. Lataa ja asenna (vaatii uudelleenkäynnistyksen) 64-bittinen Vagrant https://www.vagrantup.com/downloads.html ja Virtualbox https://www.virtualbox.org/wiki/Downloads
 1. Tee käyttäjän kotihakemiston alle hakemistot ktp-jako ja ktp
-1. Lataa tiedosto http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile ktp-hakemistoon
+1. Lataa tiedosto http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile ktp-hakemistoon. Näet kotihakemiston polun, kun annat komennon `echo %HOMEDRIVE%%HOMEPATH%`
 1. Avaa komentokehote (command prompt) ktp-hakemistossa ja lataa + käynnistä virtuaalikone komennolla:
 ```
 vagrant up
