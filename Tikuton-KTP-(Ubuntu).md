@@ -23,6 +23,8 @@ wget http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
 vagrant up
 ```
 
-Jos koneessa on useampi verkkokortti (HUOM: linkin pitää olla ylhäällä eli esim. kytkimessä kiinni), kysytään em. komentoa suorittaessa mikä niistä annetaan ktp:lle. Kun virtuaalikoneimage on latautunut, varmista että Ubuntu ei enää itse käytä ko. verkkokorttia. (miten?). Huom: Tällä versiolla `vagrant up` tulee lopulta päättymään virheeseen `Timed out while waiting for the machine to boot`, mutta virtuaalikoneen olisi pitänyt nousta pystyyn siitä huolimatta.
+Jos koneessa on useampi verkkokortti (HUOM: linkin pitää olla ylhäällä eli esim. kytkimessä kiinni), kysytään em. komentoa suorittaessa mikä niistä annetaan ktp:lle. Kun virtuaalikoneimage on latautunut, varmista että Ubuntu ei ole antanut verkkokortille kiinteää IP-osoitetta. Muuta siis verkkokortti hakemaan verkko-osoitteet DHCP-protokollalla.
+
+Huom: Tällä versiolla `vagrant up` tulee lopulta päättymään virheeseen `Timed out while waiting for the machine to boot`, mutta virtuaalikoneen olisi pitänyt nousta pystyyn siitä huolimatta.
 
 Hakemiston ktp-jako sisältö näkyy virtuaalikoneessa /media/usb1-hakemistossa (johon on linkki työpöydällä).
