@@ -51,4 +51,4 @@ Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet pää
 
 ## VBoxManage.exe: error: --macaddress: RTGetOpt: Command line option needs argument
 
-Koneesi ei löydä ethernet-verkkokorttia. Lisää verkkokortti tai laitteesta riippuen liitä siihen verkkokaapeli, jotta käyttöjärjestelmä havaitsee kortin olevan aktiivinen. Anna sen jälkeen uudelleen `vagrant up`.
+Jos kyseessä on Windows-kone, aja `vagrant up` uudelleen.
