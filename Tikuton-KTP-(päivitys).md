@@ -1,5 +1,7 @@
 # Molemmat alustat: uuden version asennus
 
+**Varoitus!** Vaiheen 1 suorittaminen tyhjentää vanhan virtuaalikoneen sisällön. Se poistaa palvelimelta kaikki aiemmin pidettyjen kokeiden tiedot.
+
  1. Tuhoa vanha virtuaalikone ajamalla ktp-hakemistossa terminaali-ikkunassa/komentokehotteessa:
 
 ```
