@@ -24,6 +24,23 @@ Tarkista, että ohjeiden mukaan kotihakemistoon (Linux: `~/ktp`, Windows: `C:\Us
  * Jotkut selaimet lisäävät tiedoston perään itse päätteen `.txt`. Jos tiedoston perässä on tämä pääte, nimeä se uudelleen: `ren Vagrantfile.txt Vagrantfile`
  * Voit myös yrittää poistaa hakemiston `.vagrant` alihakemistoineen: `del /s /q .vagrant`
 
+## A Vagrant environment or target machine...
+
+Saat seuraavankaltaisen virheilmoituksen, kun sanot `vagrant up`:
+
+```
+A Vagrant environment or target machine is required to run this
+command. Run `vagrant init` to create a new Vagrant environment. Or,
+get an ID of a target machine from `vagrant global-status` to run
+this command on. A final option is to change to a directory with a
+Vagrantfile and to try again.
+```
+Todennäköisesti et ole ktp-hakemistossa, johon kopioit `Vagrantfile`-tiedoston.
+Mene tähän hakemistoon:
+ - Windows: Anna komennot `%HOMEDRIVE%` ja `cd "%HOMEPATH%\ktp"`
+ - Linux: Anna komento `cd ~/ktp`
+ja sano uudelleen `vagrant up`
+
 ## The host path of the shared folder is missing: ~/ktp-jako
 
 Olet tehnyt jakokansion `ktp-jako` jonnekin muualle kuin kotihakemiston alle. Linuxissa pääset kotihakemistoosi kirjoittamalla komentoriville `cd`. Windowsissa näet kotihakemiston polun kirjoittamalla `echo %HOMEDRIVE%%HOMEPATH%`.
@@ -31,3 +48,7 @@ Olet tehnyt jakokansion `ktp-jako` jonnekin muualle kuin kotihakemiston alle. Li
 ## VT-x is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
 
 Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet päälle laittamiseen riippuvat koneen mallista, yleisellä tasolla menemällä bootin yhteydessä biosiin ja vaihtamalla ko. asetus tyypillisesti "Processor"-kohdan alta. Asetuksen nimi voi olla esimerkiksi "Intel Virtualization Technology", "Intel VT", "AMD-V" tai "Virtualization Extensions" 
+
+## VBoxManage.exe: error: --macaddress: RTGetOpt: Command line option needs argument
+
+Koneesi ei löydä ethernet-verkkokorttia. Lisää verkkokortti tai laitteesta riippuen liitä siihen verkkokaapeli, jotta käyttöjärjestelmä havaitsee kortin olevan aktiivinen. Anna sen jälkeen uudelleen `vagrant up`.
