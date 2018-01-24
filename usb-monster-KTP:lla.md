@@ -13,7 +13,13 @@ Abitin versiossa 98 KTP:lla on testimielessä USB-tikkujen massakopiointiin käy
     * Poistu painamalla X.
  1. Kytke automount päälle: `mv /lib/udev/rules.d/usbmount.rules.disabled /lib/udev/rules.d/usbmount.rules`
 
-## Tehokkaan kopiointikoneen rakentaminen
+# Sekalaisia havaintoja
+
+ * Joillakin laitteilla USB-kontrolleri voi reagoida kovaan kuormaan väittämällä palvelintikun irronneen. Jos kone reagoi näin, vaihda konetta.
+ * Jos et kytke automounttia päälle kirjoituksen jälkeen, ei kyseinen KTP tunnista tikkuja automaattisesti seuraavallakaan käyttökerralla. Siinä tapauksessa kytke automount päälle em. ohjeen mukaisesti.
+ * Jos ohjelma kaatuu virheeseen etkä näe omia komentojasi, anna komento `stty sane`
+
+# Tehokkaan kopiointikoneen rakentaminen
 
 Varsinaisessa kopiointikoneessa tehokkuus syntyy:
  * USB-porttien määrästä. Mitä enemmän tikkuja voit kirjoittaa kerralla, sitä parempi. YTL:llä yhteen koneeseen on liitetty 6 kpl 10-porttista USB3-hubia.
