@@ -52,3 +52,21 @@ Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet pää
 ## VBoxManage.exe: error: --macaddress: RTGetOpt: Command line option needs argument
 
 Jos kyseessä on Windows-kone, aja `vagrant up` uudelleen.
+
+## Windows 7: Sanon "vagrant up", mutta mitään ei tapahdu!
+
+Tässä kotihakemistoon ilmestyy hakemistoja, mutta näytölle ei tule mitään tulosteita. Kokeile "vagrant up --debug", niin saat lisätietoa:
+
+```
+DEBUG loader: Loading from: root (cache)
+DEBUG loader: Configuration loaded successfully, finalizing and returning
+DEBUG push: finalizing
+ INFO subprocess: Starting process: ["C:\\Windows\\System32\\WindowsPowerShell\\
+v1.0\\/powershell.EXE", "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionP
+olicy", "Bypass", "-Command", "$PSVersionTable.PSVersion.Major"]
+ INFO subprocess: Command not in installer, restoring original environment...
+DEBUG subprocess: Selecting on IO
+DEBUG subprocess: stdout: 2
+```
+
+Windows 7:n mukana tuleva PowerShell on päivitettävä. Asenna esim. 4.0 , joka löytyy Windows Management Framework 4.0:sta (myös versio 5 on jo ilmestynyt). Saatat joutua asentamaan myös .NET 4.5:n. [Nämä ohjeet](http://mikefrobbins.com/2015/01/08/how-to-check-the-powershell-version-and-install-a-new-version/) ovat hiukan vanhat, mutta toimivat silti.
