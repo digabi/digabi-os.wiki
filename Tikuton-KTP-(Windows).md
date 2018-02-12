@@ -45,7 +45,7 @@ Näin voit tehdä virtuaalikoneen käynnistävän pikakuvakkeen työpöydälle:
 1. Täydennä välilehdelle `Shortcut` seuraavat kentät:
  * `Target`: lisää tähän perään välilyönti ja `up` eli esim. `C:\HashiCorp\Vagrant\bin\vagrant.exe up`
  * `Start`: kirjoita tähän `%HOMEDRIVE%%HOMEPATH%\ktp`
-1. Klikkaa `OK`
+6. Klikkaa `OK`
 
 ## Koetehtävien ja koesuoritusten siirto KTP:n ja isäntäkoneen välillä
 
