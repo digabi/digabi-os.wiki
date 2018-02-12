@@ -55,7 +55,7 @@ Jos kyseessä on Windows-kone, aja `vagrant up` uudelleen.
 
 ## Windows 7: Sanon "vagrant up", mutta mitään ei tapahdu!
 
-Tässä kotihakemistoon ilmestyy hakemistoja, mutta näytölle ei tule mitään tulosteita. Kokeile "vagrant up --debug", niin saat lisätietoa:
+Kokeile `vagrant up --debug`, niin saat lisätietoa:
 
 ```
 DEBUG loader: Loading from: root (cache)
