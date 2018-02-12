@@ -15,7 +15,7 @@ Lataa ja asenna (vaatii uudelleenkäynnistyksen) 64-bittinen [HashiCorp Vagrant]
 
 ## KTP:n asentaminen ja käynnistäminen
 
-Virtuaalikoneet on asennettava samalla tunnuksella, jolla niitä käytetäänkin. Tunnuksella ei tarvitse olla ylläpitäjän oikeuksia. Seuraavat toiminnot tehdään tällä tunnuksella.
+Virtuaalikoneet on asennettava samalla tunnuksella, jolla niitä käytetäänkin. Tunnuksella ei tarvitse olla ylläpitäjän oikeuksia. Seuraavat työvaiheet tehdään tällä tunnuksella.
 
 1. Tee käyttäjän kotihakemiston alle hakemistot `ktp-jako` ja `ktp`. Kotihakemiston sijainnin näet kirjoittamalla Exploreriin `%HOMEDRIVE%%HOMEPATH%` tai komentoriville `echo %HOMEDRIVE%%HOMEPATH%`. Koko virtuaalikone luodaan kotihakemistoon. Käytännössä asennus ei onnistu, jos kotihakemisto on verkkolevyllä.
 1. Lataa tiedosto [Vagrantfile](http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile) hakemistoon `ktp`. Varmista latauksen jälkeen, että tallentamasi tiedoston nimi on todella `Vagrantfile` eikä esim. `Vagrantfile.txt`.
