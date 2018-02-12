@@ -1,19 +1,31 @@
-# Ubuntu 17.04 server (testattu: vagrant 1.9.1 & virtualbox 5.1.22)
+# Tikuttoman KTP:n asennus ja käynnistys Ubuntulla
 
-_Huom! Tässä neuvottu tikuttoman KTP:n asennus on testivaiheessa. Ohjeet on tarkoitettu tietotekniikan ammattilaisille. Lautakunta päättää vuoden 2018 alussa voiko tikutonta KTP:ta käyttää USB-tikkuihin perustuvan ratkaisun rinnalla jo kevään 2018 ylioppilaskokeissa._
+Tässä ohjeessa neuvotaan tikuttoman koetilan palvelimen (KTP) asennus Ubuntulla, mutta asennuksen voi tehdä mihin tahansa Linux-käyttöjärjestelmään, jolle on saatavana [Oracle VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) ja [HashiCorp Vagrant](https://www.vagrantup.com/downloads.html). Ohjelmistojen asennus voi vaatia IT-ammattilaista, mutta asennuksen jälkeen palvelimen käynnistys ja käyttö ovat helppoja.
 
-## minimaalisen serverin asennus
+Koetilan varapalvelin asennetaan kuten koetilan palvelin. Palvelimen rooli vaihdetaan käynnistyksen yhteydessä käynnistysvalikosta samalla tavalla kuin USB-tikulta käynnistettävässä palvelimessa.
 
-1. asennettiin vain oletuksena asennettava "standard system utilities"
-1. `sudo apt-get install --no-install-recommends virtualbox-qt vagrant ubuntu-desktop terminator`
+Tässä ohjeessa käytetyt ohjelmistoversiot:
+ * Ubuntu 17.04 server
+ * HashiCorp Vagrant 1.9.1
+ * Virtualbox 5.1.22
 
-## ktp:n käynnistäminen
+## Minimaalisen Ubuntu-palvelimen asennus
 
-1. Tee kotihakemiston alle hakemistot ktp-jako ja ktp ajamalla terminaali-ikkunassa: 
+1. Aloita palvelimen asennus Ubuntun ohjeiden mukaan. Asenna vain oletuksena asennettava "standard system utilities"
+1. Kirjaudu sisään ylläpitäjänä ja anna pääteikkunaan seuraava komento:
+```
+sudo apt-get install --no-install-recommends virtualbox-qt vagrant ubuntu-desktop terminator
+```
+
+## KTP:n asentaminen ja käynnistäminen
+
+Virtuaalikoneet on asennettava ja käytettävä samalla tunnuksella. Tunnuksella ei tarvitse olla ylläpitäjän oikeuksia. Seuraavat toiminnot tehdään tällä tunnuksella.
+
+1. Tee kotihakemiston alle hakemistot `ktp-jako` ja `ktp` ajamalla terminaali-ikkunassa: 
 ```
 mkdir ~/ktp-jako ~/ktp
 ```
-2. Lataa tiedosto http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile hakemistoon ktp ajamalla terminaali-ikkunassa: 
+2. Lataa tiedosto [Vagrantfile](http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile) hakemistoon `~/ktp` ajamalla terminaali-ikkunassa: 
 ```
 cd ~/ktp
 wget http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
@@ -22,9 +34,14 @@ wget http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
 ```
 vagrant up
 ```
+Jokaisella käynnistyskerralla Vagrant tarkistaa ja lataa virtuaalikoneen päivittyneen levynkuvan palvelimelta. Jos haluat estää version päivittymistä, käynnistä virtuaalikone ilman internet-yhteyttä.
 
-Jos koneessa on useampi verkkokortti (HUOM: linkin pitää olla ylhäällä eli esim. kytkimessä kiinni), kysytään em. komentoa suorittaessa mikä niistä annetaan ktp:lle. Kun virtuaalikoneimage on latautunut, varmista että Ubuntu ei ole antanut verkkokortille kiinteää IP-osoitetta. Muuta siis verkkokortti hakemaan verkko-osoitteet DHCP-protokollalla.
+Jos koneessa on useampi verkkokortti (HUOM: linkin pitää olla ylhäällä eli esim. verkkojohdon kytkimessä kiinni), kysytään em. komentoa suorittaessa mikä niistä annetaan KTP:lle. Valitse tähän se verkkokortti, joka on liitetty tutkintoverkkoon (yleensä ethernet eikä WLAN).
 
-Huom: Tällä versiolla `vagrant up` tulee lopulta päättymään virheeseen `Timed out while waiting for the machine to boot`, mutta virtuaalikoneen olisi pitänyt nousta pystyyn siitä huolimatta.
+Kun virtuaalikoneimage on latautunut, varmista että Ubuntu ei ole antanut verkkokortille kiinteää IP-osoitetta. Muuta siis verkkokortti hakemaan verkko-osoitteet DHCP-protokollalla.
 
-Hakemiston ktp-jako sisältö näkyy virtuaalikoneessa /media/usb1-hakemistossa (johon on linkki työpöydällä).
+Huom: `vagrant up` tulee lopulta päättymään virheeseen `Timed out while waiting for the machine to boot`, mutta virtuaalikone nousee pystyyn virheilmoituksesta huolimatta.
+
+## Koetehtävien ja koesuoritusten siirto KTP:n ja isäntäkoneen välillä
+
+Hakemiston `ktp-jako` sisältö näkyy virtuaalikoneessa `/media/usb1`-hakemistossa (johon on linkki työpöydällä). Voit kertoa kokeiden järjestäjille, että `ktp-jako` on eräänlainen virtuaalinen USB-tikku. Katso lisää [kokeen järjestäjän ohjeesta](Tikuton-KTP-(käyttö)).
