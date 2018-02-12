@@ -12,4 +12,6 @@ Ohjelmistojen asennus tapahtuu samalla tavalla Abitti- ja ylioppilaskokeeseen. O
  * [Abitti-KTP:n korvaaminen yo-KTP:lla (ja päinvastoin)](Abitti-YO-Abitti)
  * [FAQ ongelmatilanteiden varalta](Tikuton-KTP-(FAQ))
 
+Abitti-tuki auttaa asennusongelmissa: abitti@ylioppilastutkinto.fi.
+
 Ohjeiden muutoshistoriaa voi tarkastella otsikon alta (esim. tällä sivulla `Home` > `X revisions`).
