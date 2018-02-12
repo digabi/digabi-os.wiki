@@ -12,4 +12,5 @@ Ohjelmistojen asennus tapahtuu samalla tavalla Abitti- ja ylioppilaskokeeseen. O
  * [Tikuttoman KTP:n päivitys Ubuntulla/Windowsilla](Tikuton-KTP-(päivitys))
  * [Abitti-KTP:n korvaaminen yo-KTP:lla (ja päinvastoin)](Abitti-YO-Abitti)
  * [FAQ ongelmatilanteiden varalta](Tikuton-KTP-(FAQ))
- * [Muutoshistoria](Muutosloki). Huomaa, että näiden yksittäisiä muutoksia voi tarkastella otsikon alta (esim. tällä sivulla `Home` > `X revisions`).
+
+Ohjeiden muutoshistoriaa voi tarkastella otsikon alta (esim. tällä sivulla `Home` > `X revisions`).
