@@ -9,7 +9,6 @@ Ohjelmistojen asennus tapahtuu samalla tavalla Abitti- ja ylioppilaskokeeseen. O
  * [Tikuttoman KTP:n asennus ja käynnistys Ubuntulla](Tikuton-KTP-(Ubuntu))
  * [Tikuttoman KTP:n asennus ja käynnistys Windowsilla](Tikuton-KTP-(Windows))
  * [Loppukäyttäjän eli kokeen järjestäjän ohje](Tikuton-KTP-(käyttö))
- * [Tikuttoman KTP:n päivitys Ubuntulla/Windowsilla](Tikuton-KTP-(päivitys))
  * [Abitti-KTP:n korvaaminen yo-KTP:lla (ja päinvastoin)](Abitti-YO-Abitti)
  * [FAQ ongelmatilanteiden varalta](Tikuton-KTP-(FAQ))
 
