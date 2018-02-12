@@ -1,16 +1,17 @@
 # Tikuttoman KTP:n asennus ja käynnistys Ubuntulla
 
-Tässä ohjeessa neuvotaan tikuttoman koetilan palvelimen (KTP) asennus Ubuntulla, mutta asennuksen voi tehdä mihin tahansa Linux-käyttöjärjestelmään, jolle on saatavana [Oracle VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) ja [HashiCorp Vagrant](https://www.vagrantup.com/downloads.html). Ohjelmistojen asennus voi vaatia IT-ammattilaista, mutta asennuksen jälkeen palvelimen käynnistys ja käyttö ovat helppoja.
+Tässä ohjeessa neuvotaan tikuttoman koetilan palvelimen (KTP) asennus Ubuntulla, mutta asennuksen voi tehdä mihin tahansa 64-bittiseen Linux-käyttöjärjestelmään, jolle on saatavana [Oracle VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) ja [HashiCorp Vagrant](https://www.vagrantup.com/downloads.html). Ohjelmistojen asennus voi vaatia IT-ammattilaista, mutta asennuksen jälkeen palvelimen käynnistys ja käyttö ovat helppoja.
 
 Koetilan varapalvelin asennetaan kuten koetilan palvelin. Palvelimen rooli vaihdetaan käynnistyksen yhteydessä käynnistysvalikosta samalla tavalla kuin USB-tikulta käynnistettävässä palvelimessa.
 
 Tässä ohjeessa käytetyt ohjelmistoversiot:
- * Ubuntu 17.04 server
+ * Ubuntu 17.04 server (64-bittinen)
  * HashiCorp Vagrant 1.9.1
  * Virtualbox 5.1.22
 
 ## Minimaalisen Ubuntu-palvelimen asennus
 
+1. Varmista, että asennusmedia on 64-bittinen.
 1. Aloita palvelimen asennus Ubuntun ohjeiden mukaan. Asenna vain oletuksena asennettava "standard system utilities"
 1. Kirjaudu sisään ylläpitäjänä ja anna pääteikkunaan seuraava komento:
 ```
