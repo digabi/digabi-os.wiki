@@ -35,6 +35,18 @@ Kun virtuaalikoneimage on latautunut, varmista että Windows ei ole antanut verk
 
 Huom: `vagrant up` tulee lopulta päättymään virheeseen `Timed out while waiting for the machine to boot`, mutta virtuaalikone nousee pystyyn virheilmoituksesta huolimatta.
 
+## Pikakuvake KTP:n käynnistämiseen
+
+Näin voit tehdä virtuaalikoneen käynnistävän pikakuvakkeen työpöydälle:
+1. Klikkaa työpöytää oikealla ja valitse `New` > `Shortcut`
+1. Etsi `vagrant.exe`, se sijaitsee oletuksena `C:\HashiCorp\Vagrant\bin\vagrant.exe` ja klikkaa `Next`
+1. Anna pikakuvakkeelle nimi, esim. "Käynnistä KTP", ja klikkaa `Finish`
+1. Klikkaa juuri luomaasi pikakuvaketta > `Properties`
+1. Täydennä välilehdelle `Shortcut` seuraavat kentät:
+ * `Target`: lisää tähän perään välilyönti ja `up` eli esim. `C:\HashiCorp\Vagrant\bin\vagrant.exe up`
+ * `Start`: kirjoita tähän `%HOMEDRIVE%%HOMEPATH%\ktp`
+1. Klikkaa `OK`
+
 ## Koetehtävien ja koesuoritusten siirto KTP:n ja isäntäkoneen välillä
 
 Hakemiston `ktp-jako` sisältö näkyy virtuaalikoneessa `/media/usb1`-hakemistossa (johon on linkki työpöydällä). Voit kertoa kokeiden järjestäjille, että `ktp-jako` on eräänlainen virtuaalinen USB-tikku. Katso lisää [kokeen järjestäjän ohjeesta](Tikuton-KTP-(käyttö)).
