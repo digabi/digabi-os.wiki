@@ -20,7 +20,7 @@ sudo apt-get install --no-install-recommends virtualbox-qt vagrant ubuntu-deskto
 
 ## KTP:n asentaminen ja käynnistäminen
 
-Virtuaalikoneet on asennettava ja käytettävä samalla tunnuksella. Tunnuksella ei tarvitse olla ylläpitäjän oikeuksia. Seuraavat toiminnot tehdään tällä tunnuksella.
+Virtuaalikoneet on asennettava samalla tunnuksella, jolla niitä käytetäänkin. Tunnuksella ei tarvitse olla ylläpitäjän oikeuksia. Seuraavat työvaiheet tehdään tällä tunnuksella.
 
 1. Tee kotihakemiston alle hakemistot `ktp-jako` ja `ktp` ajamalla terminaali-ikkunassa: 
 ```
