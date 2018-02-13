@@ -9,7 +9,9 @@ Palvelimen vaihtaminen alkaa oikean `Vagrantfile`-tiedoston hankinnalla. Tämä 
  * Abitti-kokeiden `Vagrantfile` löytyy käyttöjärjestelmäkohtaisista asennusohjeista ([Linux](Tikuton-KTP-(Ubuntu)), [Windows](Tikuton-KTP-(Windows)))
  * Ylioppilaskokeiden `Vagrantfile` löytyy tutkintopalvelusta eli samasta paikasta, josta koetehtävät ladataan
 
-Seuraavat työvaiheet tehdään samalla tunnuksella, joilla virtuaalikoneet on asennettu. Varmista, että palvelimella on toimiva internet-yhteys.
+Työvaiheet tehdään samalla tunnuksella, joilla virtuaalikoneet on asennettu. Varmista, että palvelimella on toimiva internet-yhteys.
+
+Huomaa, että ohjeen vaiheet 1-2 tehdään vanhan `Vagrantfile`-tiedoston ollessa `ktp`-hakemistossa. Tiedosto korvataan uudelle vasta vaiheessa 3. Vaihe 4 tehdään uudella `Vagrantfile`-tiedostolla.
 
 1. Mene komentorivillä (Linux: terminal, Windows: Command Prompt) kotihakemistossa olevaan hakemistoon `ktp`.
 
