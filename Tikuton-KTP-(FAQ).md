@@ -47,6 +47,13 @@ Olet tehnyt jakokansion `ktp-jako` jonnekin muualle kuin kotihakemiston alle. Li
 
 ## VT-x is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
 
+Käynnistysyritys päättyy seuraavanlaiseen virheilmoitukseen:
+
+```
+Stderr: VBoxManage.exe: error: VT-x is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface iConsole
+```
+
 Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet päälle laittamiseen riippuvat koneen mallista, yleisellä tasolla menemällä bootin yhteydessä biosiin ja vaihtamalla ko. asetus tyypillisesti "Processor"-kohdan alta. Asetuksen nimi voi olla esimerkiksi "Intel Virtualization Technology", "Intel VT", "AMD-V" tai "Virtualization Extensions" 
 
 ## VBoxManage.exe: error: --macaddress: RTGetOpt: Command line option needs argument
