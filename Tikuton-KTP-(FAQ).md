@@ -77,3 +77,17 @@ DEBUG subprocess: stdout: 2
 ```
 
 Windows 7:n mukana tuleva PowerShell on päivitettävä. Asenna esim. 4.0 , joka löytyy Windows Management Framework 4.0:sta (myös versio 5 on jo ilmestynyt). Saatat joutua asentamaan myös .NET 4.5:n. [Nämä ohjeet](http://mikefrobbins.com/2015/01/08/how-to-check-the-powershell-version-and-install-a-new-version/) ovat hiukan vanhat, mutta toimivat silti.
+
+## Palvelin kaatuu, kun kokelaita tulee paljon
+
+Varmista ensin, että koneen prosessori täyttää YTL:n vaatimukset. Jos prosessori on liian tehoton, ei palvelin selviydy suuresta kokelasmäärästä.
+
+Seuraavaksi voit ajaa omalla koneellasi prosessorin tehoa mittaavan testin ja vertaamalla testin tulosta muiden käyttäjien samalla prosessorilla saamiin arvoihin. Jos ajat virtuaalikonetta Windowsissa, voit kokeilla [www.userbenchmark.com](http://www.userbenchmark.com/).
+
+Tarkista, että koneesi BIOSissa mahdollisesti oleva energiansäästö on pois päältä (esim. "Optimize Performance"). Jos ajat virtuaalikonetta Windowsissa, tarkista myös sen virranhallinta-asetukset.
+
+## Palvelimen ja varapalvelimen synkronointi kestää kauan
+
+Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1 Gbit/sek), kestää synkronoinnissa noin puoli tuntia.
+
+Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
