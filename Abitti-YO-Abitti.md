@@ -11,7 +11,7 @@ Palvelimen vaihtaminen alkaa oikean `Vagrantfile`-tiedoston hankinnalla. Tämä 
 
 Työvaiheet tehdään samalla tunnuksella, joilla virtuaalikoneet on asennettu. Varmista, että palvelimella on toimiva internet-yhteys.
 
-Huomaa, että ohjeen vaiheet 1-2 tehdään vanhan `Vagrantfile`-tiedoston ollessa `ktp`-hakemistossa. Tiedosto korvataan uudelle vasta vaiheessa 3. Vaihe 4 tehdään uudella `Vagrantfile`-tiedostolla.
+Huomaa, että ohjeen vaiheet 1-2 tehdään vanhan `Vagrantfile`-tiedoston ollessa `ktp`-hakemistossa. Tiedosto korvataan uudella vasta vaiheessa 3. Vaihe 4 tehdään uudella `Vagrantfile`-tiedostolla.
 
 1. Mene komentorivillä (Linux: terminal, Windows: Command Prompt) kotihakemistossa olevaan hakemistoon `ktp`.
 
@@ -30,7 +30,7 @@ vagrant destroy -f
 vagrant box update
 vagrant box prune
 ```
-Ensimmäinen komento tuhoaa virtuaalikoneen, toinen päivittää sen kolmas poistaa turhat versiot levytilan säästämiseksi.
+Ensimmäinen komento tuhoaa virtuaalikoneen, toinen päivittää sen ja kolmas poistaa turhat versiot levytilan säästämiseksi.
 
 3. Tähän saakka `ktp`-hakemistossa oleva `Vagrantfile` on kuulunut edelliselle virtuaalikoneelle. Kopioi nyt uusi `Vagrantfile` kotihakemistossasi olevaan `ktp`-hakemistoon.
 
