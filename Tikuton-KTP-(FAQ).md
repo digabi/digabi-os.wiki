@@ -94,4 +94,4 @@ Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen pa
 
 Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Käytettävää ajuria ei voi helposti itse vaihtaa (koska se asetetaan Vagrantfilessä), joten kannattaa olla tässä tilanteessa yhteydessä YTL:n.
 
-Asiaa voi paikallisesti kokeilla itse muuttamalla Vagrantfilessä `--nictype1` arvon (esim) `virtio` -> `82543GC`.
+Asiaa voi paikallisesti kokeilla itse muuttamalla Vagrantfilessä `--nictype1` arvon `virtio` -> (esim) `82543GC`.
