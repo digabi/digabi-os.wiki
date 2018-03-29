@@ -78,6 +78,20 @@ DEBUG subprocess: stdout: 2
 
 Windows 7:n mukana tuleva PowerShell on päivitettävä. Asenna esim. 4.0 , joka löytyy Windows Management Framework 4.0:sta (myös versio 5 on jo ilmestynyt). Saatat joutua asentamaan myös .NET 4.5:n. [Nämä ohjeet](http://mikefrobbins.com/2015/01/08/how-to-check-the-powershell-version-and-install-a-new-version/) ovat hiukan vanhat, mutta toimivat silti.
 
+## Windows: Incompatible character encodings
+
+Käynnistettäessä `vagrant up` tulee kymmeniä rivejä virheilmoitusta. Yläosassa näkyy esim.
+
+```
+Bringing machine 'default' up with 'virtualbox' provider...
+==> default: Importing base box 'digabi/ktp-qa'...
+C:/HashiCorp/Vagrant/[tekstiä poistettu]: in 'join': incompatible character encodings: Windows-1252 and UTF-8
+```
+
+Mainitut merkistöt voivat poiketa yllä olevasta.
+
+Jos käyttäjätunnuksessa on jotain muita merkkejä kuin a-z ja 0-9 (esim. "Järjestelmänvalvoja"), luo koneeseen uusi käyttäjä sellaisella käyttäjätunnuksella, jossa on vain amerikkalaisia merkkejä. Aja virtuaalikonetta tällä käyttäjätunnuksella. Käyttäjällä ei tarvitse olla ylläpitäjän oikeuksia.
+
 ## Palvelin kaatuu, kun kokelaita tulee paljon
 
 Varmista ensin, että koneen prosessori täyttää YTL:n vaatimukset. Jos prosessori on liian tehoton, ei palvelin selviydy suuresta kokelasmäärästä.
