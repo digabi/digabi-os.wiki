@@ -92,4 +92,4 @@ Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1
 
 Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
 
-Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Käytettävää ajuria ei voi helposti itse vaihtaa (koska se asetetaan Vagrantfilessä), joten kannattaa olla tässä tilanteessa yhteydessä YTL:n.
+Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
