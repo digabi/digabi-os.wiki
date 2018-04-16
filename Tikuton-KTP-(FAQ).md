@@ -109,6 +109,7 @@ Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen pa
 Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Voit yrittää vaihtaa verkkokortin ajurin Intel-versioon ympäristömuuttujalla näin:
  - Windows: `SET NIC=82543GC`
  - Linux: `export NIC=82543GC`
-Jonka voit käynnistää palvelimen komennolla `vagrant up` normaalisti.
+
+Jonka jälkeen voit käynnistää palvelimen komennolla `vagrant up` normaalisti.
 
 Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
