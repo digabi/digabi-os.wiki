@@ -1,6 +1,6 @@
 # Tikuttoman KTP:n asennus ja käynnistys Windowsilla
 
-Koetilan palvelimen voi asentaa mihin tahansa Microsoftin tukemaan 64-bittiseen Windows-versioon, jolle on saatavana [Oracle VirtualBox](https://www.virtualbox.org/wiki/Linux_Downloads) ja [HashiCorp Vagrant](https://www.vagrantup.com/downloads.html). Ohjelmistojen asennus voi vaatia IT-ammattilaista, mutta asennuksen jälkeen palvelimen käynnistys ja käyttö ovat helppoja.
+Koetilan palvelimen voi asentaa mihin tahansa Microsoftin tukemaan 64-bittiseen Windows-versioon, jolle on saatavana [Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads) ja [HashiCorp Vagrant](https://www.vagrantup.com/downloads.html). Ohjelmistojen asennus voi vaatia IT-ammattilaista, mutta asennuksen jälkeen palvelimen käynnistys ja käyttö ovat helppoja.
 
 Koetilan varapalvelin asennetaan kuten koetilan palvelin. Palvelimen rooli vaihdetaan käynnistyksen yhteydessä käynnistysvalikosta samalla tavalla kuin USB-tikulta käynnistettävässä palvelimessa.
 
