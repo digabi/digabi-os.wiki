@@ -106,4 +106,9 @@ Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1
 
 Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
 
-Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
+Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Voit yrittää vaihtaa verkkokortin ajurin Intel-versioon ympäristömuuttujalla näin:
+ - Windows: SET NIC=82543GC
+ - Linux: export NIC=82543GC
+Jonka voit käynnistää palvelimen komennolla `vagrant up` normaalisti.
+
+Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
