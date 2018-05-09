@@ -113,3 +113,28 @@ Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` ve
 Jonka jälkeen voit käynnistää palvelimen komennolla `vagrant up` normaalisti.
 
 Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
+
+## Poista kaikki ja aloita alusta (Windows)
+
+Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot komentokehotteessa (command prompt, cmd):
+ 
+```
+%HOMEDRIVE%
+cd %HOMEPATH%
+rmdir /s .vagrant.d
+rmdir /s .VirtualBox
+rmdir /s ktp
+rmdir /s ktp-jako
+rmdir /s "VirtualBox VMs"
+```
+Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
+
+## Poista kaikki ja aloita alusta (Linux)
+
+Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot:
+
+```
+cd
+rm -fR ktp/ ktp-jako/ .vagrant.d/ VirtualBox\ VMs/
+```
+Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
