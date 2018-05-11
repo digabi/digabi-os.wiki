@@ -121,11 +121,11 @@ Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seu
 ```
 %HOMEDRIVE%
 cd %HOMEPATH%
-rmdir /s .vagrant.d
-rmdir /s .VirtualBox
-rmdir /s ktp
-rmdir /s ktp-jako
-rmdir /s "VirtualBox VMs"
+rmdir /s /q .vagrant.d
+rmdir /s /q .VirtualBox
+rmdir /s /q ktp
+rmdir /s /q ktp-jako
+rmdir /s /q "VirtualBox VMs"
 ```
 Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
 
