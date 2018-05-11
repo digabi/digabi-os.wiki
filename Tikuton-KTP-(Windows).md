@@ -50,3 +50,20 @@ Näin voit tehdä virtuaalikoneen käynnistävän pikakuvakkeen työpöydälle:
 ## Koetehtävien ja koesuoritusten siirto KTP:n ja isäntäkoneen välillä
 
 Hakemiston `ktp-jako` sisältö näkyy virtuaalikoneessa `/media/usb1`-hakemistossa (johon on linkki työpöydällä). Voit kertoa kokeiden järjestäjille, että `ktp-jako` on eräänlainen virtuaalinen USB-tikku. Katso lisää [kokeen järjestäjän ohjeesta](Tikuton-KTP-(käyttö)).
+
+## Tikuttoman KTP:n päivittäminen
+
+YTL julkaisee pääsääntöisesti uuden virtuaalikoneen aina uuden tikkuversion yhteydessä. Virtuaalikone päivitetään näin:
+
+1. Avaa komentokehote (command prompt, cmd), siirry ktp-hakemistoon ja päivitä virtuaalikone:
+```
+%HOMEDRIVE%
+cd %HOMEPATH%
+vagrant destroy -f
+```
+2. Lataa selaimella uusi Vagrantfile hakemistoon ktp siten, että se korvaa aiemman tiedoston.
+3. Jatka edellisessä komentokehotteessa päivittämällä virtuaalikone:
+```
+vagrant up
+```
+Tämä päivittää ja käynnistää virtuaalikoneen.
