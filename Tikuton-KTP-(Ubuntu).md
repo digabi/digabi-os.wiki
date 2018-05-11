@@ -46,3 +46,22 @@ Huom: `vagrant up` tulee lopulta päättymään virheeseen `Timed out while wait
 ## Koetehtävien ja koesuoritusten siirto KTP:n ja isäntäkoneen välillä
 
 Hakemiston `ktp-jako` sisältö näkyy virtuaalikoneessa `/media/usb1`-hakemistossa (johon on linkki työpöydällä). Voit kertoa kokeiden järjestäjille, että `ktp-jako` on eräänlainen virtuaalinen USB-tikku. Katso lisää [kokeen järjestäjän ohjeesta](Tikuton-KTP-(käyttö)).
+
+## Tikuttoman KTP:n päivittäminen
+
+YTL julkaisee pääsääntöisesti uuden virtuaalikoneen aina uuden tikkuversion yhteydessä. Virtuaalikone päivitetään näin:
+
+1. Poista vanha virtuaalikone ajamalla terminaali-ikkunassa:
+```
+cd ~/ktp
+vagrant destroy -f
+```
+2. Lataa tiedosto Vagrantfile hakemistoon ~/ktp ajamalla terminaali-ikkunassa:
+```
+rm Vagrantfile
+wget http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
+```
+3. Lataa + käynnistä virtuaalikone ajamalla edelleen samassa hakemistossa komento:
+```
+vagrant up
+```
