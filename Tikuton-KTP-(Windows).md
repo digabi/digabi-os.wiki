@@ -22,7 +22,7 @@ Virtuaalikoneet on asennettava samalla tunnuksella, jolla niitä käytetäänkin
 1. Avaa komentokehote (command prompt, cmd), siirry `ktp`-hakemistoon ja käynnistä virtuaalikone:
 ```
 %HOMEDRIVE%
-cd %HOMEPATH%
+cd %HOMEPATH%\ktp
 vagrant up
 ```
 4. Silloin tällöin käynnistys päättyy virheilmoitukseen `error: --macaddress: RTGetOpt: Command line option needs argument`. Käynnistä silloin virtuaalikone uudelleen.
@@ -58,7 +58,7 @@ YTL julkaisee pääsääntöisesti uuden virtuaalikoneen aina uuden tikkuversion
 1. Avaa komentokehote (command prompt, cmd), siirry ktp-hakemistoon ja päivitä virtuaalikone:
 ```
 %HOMEDRIVE%
-cd %HOMEPATH%
+cd %HOMEPATH%\ktp
 vagrant destroy -f
 ```
 2. Lataa selaimella uusi Vagrantfile hakemistoon ktp siten, että se korvaa aiemman tiedoston.
