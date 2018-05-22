@@ -64,6 +64,8 @@ vagrant destroy -f
 2. Lataa selaimella uusi Vagrantfile hakemistoon ktp siten, että se korvaa aiemman tiedoston.
 3. Jatka edellisessä komentokehotteessa päivittämällä virtuaalikone:
 ```
+vagrant box update
+vagrant box prune
 vagrant up
 ```
 Tämä päivittää ja käynnistää virtuaalikoneen.
