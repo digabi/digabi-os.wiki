@@ -102,9 +102,16 @@ Tarkista, että koneesi BIOSissa mahdollisesti oleva energiansäästö on pois p
 
 ## Palvelimen ja varapalvelimen synkronointi kestää kauan
 
-Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1 Gbit/sek), kestää synkronoinnissa noin puoli tuntia.
+Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1 Gbit/sek), kestää synkronoinnissa noin puoli tuntia. Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
 
-Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
+### Ratkaisuehdotus 1 (erityisesti Windows)
+
+Tee seuraavat toimenpiteet:
+ * Varmista, että sinulla on uusimmat verkkokortin ajurit (Windowsissa)
+ * Onko verkkokortin ajurissa virransäästöominaisuuksia? Kytke ne pois päältä.
+ * Onko verkkokortin ajurissa [Green Ethernet/Energy Efficient Ethernet](https://en.wikipedia.org/wiki/Energy-Efficient_Ethernet) -asetus? Kytke se pois päältä.
+
+### Ratkaisuehdotus 2 (erityisesti Ubuntu)
 
 Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Voit yrittää vaihtaa verkkokortin ajurin Intel-versioon ympäristömuuttujalla ajamalla seuraavan komennon molemmilla palvelimilla ennen käynnistystä:
  - Windows: `SET NIC=82543GC`
