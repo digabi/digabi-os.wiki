@@ -7,7 +7,7 @@ Ylioppilaskokeessa käytettävien palvelimien tehovaatimukset ja ohjelmistoversi
 Ohjelmistojen asennus tapahtuu samalla tavalla Abitti- ja ylioppilaskokeeseen. Ohjelmistoja ei tarvitse asentaa uudelleen ylioppilaskokeeseen. Rehtori lataa ylioppilaskokeessa käytetyn palvelimen `Vagrantfile`-tiedoston tutkintopalvelussa ja toimittaa sen palvelimien ylläpitäjälle. Tämän tiedoston avulla palvelimen ylläpitäjä voi korvata Abittissa käytettävän virtuaalipalvelimen ylioppilaskokeessa käytettävällä virtuaalipalvelimella.
 
  * [Ohjeet suomeksi](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/tikuton-koetilan-palvelin-asennusohjeet)
- * [Instruktioner på svenska](https://www.ylioppilastutkinto.fi/sv/studentexamen/den-digitala-studentexamen/provlokalsserver-utan-usb-sticka-installation)
+ * [Instruktioner på svenska](https://www.ylioppilastutkinto.fi/sv/studentexamen/den-digitala-studentexamen/provlokalsserver-utan-usb-minne-installation)
  * [FAQ ongelmatilanteiden varalta](Tikuton-KTP-(FAQ))
 
 Abitti-tuki auttaa asennusongelmissa: abitti@ylioppilastutkinto.fi.
