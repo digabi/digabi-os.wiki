@@ -150,6 +150,14 @@ Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkee
 
 Tällä hetkellä käyttäjä voi valita tallennuspaikan muutamista Naksun tarjoamista sijainneista. Esim. ulkoisen kiintolevyn juuressa olevaan hakemistoon tallentaminen ei ole mahdollista. Naksu nimeää varmuuskopion automaattisesti (päivä ja kellonaika).
 
+## En pysty siirtämään Naksun tekemään varmuuskopiota USB-muistitikulle
+
+USB-muistit ovat oletuksena formatoitu FAT-tiedostojärjestelmälle, jossa tiedoston suurin koko on 4 Gt.
+* Jos käytät Windowsia, formatoi USB-muisti NTFS-tiedostojärjestelmällä
+* Jos käytät Linuxia, formatoi USB-muisti ext2-tiedostojärjestelmällä
+
+Kopioi sen jälkeen varmuuskopio uudelleen tikulle. Muista, että voit säilyttää varmuuskopioita myös palvelimen kovalevyllä.
+
 ## Miten voin testata, että Naksun asentama palvelin toimii?
 
 Parasta on tehdä kuormitustestaus, jonka avulla näet toimiiko verkko ja onko palvelin riittävän nopea. Ohjeet löytyvät [YTL:n sivuilta](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/tikuton-koetilan-palvelin-asennusohjeet).
