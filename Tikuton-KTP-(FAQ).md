@@ -154,7 +154,7 @@ Tällä hetkellä käyttäjä voi valita tallennuspaikan muutamista Naksun tarjo
 
 USB-muistit ovat oletuksena formatoitu FAT-tiedostojärjestelmälle, jossa tiedoston suurin koko on 4 Gt.
 * Jos käytät Windowsia, formatoi USB-muisti NTFS-tiedostojärjestelmällä
-* Jos käytät Linuxia, formatoi USB-muisti ext2-tiedostojärjestelmällä
+* Jos käytät Linuxia, formatoi USB-muisti ext2-tiedostojärjestelmällä (huom: ext3 ja ext4 tiedostojärjestelmien journalointi rikkoutuu helposti USB-tikuilla jollei tikkua irroteta siististi)
 
 Kopioi sen jälkeen varmuuskopio uudelleen tikulle. Muista, että voit säilyttää varmuuskopioita myös palvelimen kovalevyllä.
 
