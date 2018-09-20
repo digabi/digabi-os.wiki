@@ -176,6 +176,17 @@ Tämä poistaa turhia tiedostoja ja vanhat palautuspisteet (restore points).
  1. Käynnistä ohjelma vielä kerran uudelleen, mene ylläpitäjänä Järjestä järjestelmätiedostot -painikkeella. Valitse välilehti Lisää vaihtoehtoja > Järjestelmän palauttaminen ja tilannevedokset > Järjestä > Poista (More Options > System Restore and Shadow Copies > Clean up > Delete)
  1. Sulje kaikki ikkunat klikkaamalla OK-painikkeita ja vastaa vahvistuksiin myöntävästi
 
+### Windows 7: Pienennä swap-levyä
+
+Swap-levyä käytetään, jos tietokoneen RAM-muisti täyttyy. Koetilan palvelimien muistivaatimukset ovat sellaisia, että swappiä ei käytännössä pitäisi tarvita ollenkaan.
+
+ 1. Ohjauspaneeli > Järjestelmä > Järjestelmän lisäasetukset > Suorituskyky > Asetukset > Lisäasetukset-välilehti > Näennäismuisti > Muuta (Control Panel > System > Advanced system settings > Performance > Settings > Advanced-välilehti > Virtual memory > Change)
+ 1. Ruksaa Hallitse kaikkien asemien... pois päältä (Automatically manage paging...)
+ 1. Otetaan Mukautettu koko (Custom size) käyttöön seuraavin asetuksin - aloituskoko: 16 Mt, enimmäiskoko 4096 Mt
+ 1. Klikkaa Aseta (Set)
+ 1. OK kaikkiin ikkunoihin
+ 1. Klikkaa Käynnistä uudelleen nyt (Restart Now)
+
 ### Windows 10: Vapauta tallennustilaa
 
 Tämä poistaa turhia tiedostoja.
