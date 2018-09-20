@@ -161,3 +161,17 @@ Kopioi sen jälkeen varmuuskopio uudelleen tikulle. Muista, että voit säilytt�
 ## Miten voin testata, että Naksun asentama palvelin toimii?
 
 Parasta on tehdä kuormitustestaus, jonka avulla näet toimiiko verkko ja onko palvelin riittävän nopea. Ohjeet löytyvät [YTL:n sivuilta](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/tikuton-koetilan-palvelin-asennusohjeet).
+
+## Windows -koneen levytila on vähissä. Miten saan lisää levytilaa?
+
+### Windows 7: Aja levyn uudelleen järjestäminen (Disk Cleanup)
+
+Tämä poistaa turhia tiedostoja ja vanhat palautuspisteet (restore points).
+
+ 1. Kaikki ohjelmat > Apuohjelmat > Järjestelmätyökalut > Järjestä uudelleen (All Programs > Accessories > System Tools > Disk Cleanup)
+ 1. Valitse levy, jolla virtuaalikoneen kotihakemistot sijaitsevat.
+ 1. Poista ensin oman käyttäjän turhat tiedostot. Valitse tiedostoryhmät listasta ja klikkaa lopuksi OK.
+ 1. Käynnistä tämän jälkeen ohjelma uudelleen, mutta mene nyt ylläpitäjänä klikkaamalla Järjestä järjestelmätiedostot (Clean up system files)
+ 1. Tee sama järjestelmätiedostoille: valitse tiedostoryhmät listasta ja klikkaa OK. Service Pack -tiedostot ovat helposti useita gigatavuja.
+ 1. Käynnistä ohjelma vielä kerran uudelleen, mene ylläpitäjänä Järjestä järjestelmätiedostot -painikkeella. Valitse välilehti Lisää vaihtoehtoja > Järjestelmän palauttaminen ja tilannevedokset > Järjestä > Poista (More Options > System Restore and Shadow Copies > Clean up > Delete)
+ 1. Sulje kaikki ikkunat klikkaamalla OK-painikkeita ja vastaa vahvistuksiin myöntävästi
