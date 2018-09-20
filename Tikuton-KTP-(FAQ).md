@@ -187,6 +187,14 @@ Swap-levyä käytetään, jos tietokoneen RAM-muisti täyttyy. Koetilan palvelim
  1. OK kaikkiin ikkunoihin
  1. Klikkaa Käynnistä uudelleen nyt (Restart Now)
 
+### Windows 7: Poista hibernointi käytöstä
+
+Koetilan palvelimessa tuskin tarvitaan mahdollisuutta unitilaan (hibernointi). Tämä vie turhaan levytilaa. Ota se pois käytöstä seuraavasti:
+
+ 1. Avaa ohjelmavalikko ja hae "cmd"
+ 1. Napsauta cmd.exe-kuvaketta hiiren oikealla napilla ja valitse Suorita järjestelmänvalvojana (Run as administrator)
+ 1. Anna komento `powercfg hibernate /off` ja paina enter
+
 ### Windows 10: Vapauta tallennustilaa
 
 Tämä poistaa turhia tiedostoja.
