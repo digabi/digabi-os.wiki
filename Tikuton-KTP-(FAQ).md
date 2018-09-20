@@ -176,6 +176,15 @@ Tämä poistaa turhia tiedostoja ja vanhat palautuspisteet (restore points).
  1. Käynnistä ohjelma vielä kerran uudelleen, mene ylläpitäjänä Järjestä järjestelmätiedostot -painikkeella. Valitse välilehti Lisää vaihtoehtoja > Järjestelmän palauttaminen ja tilannevedokset > Järjestä > Poista (More Options > System Restore and Shadow Copies > Clean up > Delete)
  1. Sulje kaikki ikkunat klikkaamalla OK-painikkeita ja vastaa vahvistuksiin myöntävästi
 
+### Windows 10: Vapauta tallennustilaa
+
+Tämä poistaa turhia tiedostoja.
+
+ 1. Avaa Windows 10 valikko ja hae hakusanalla "Tallennustila"
+ 1. Klikkaa Tallennusseuranta > Vapauta tilaa nyt
+ 1. Odota, että Windows etsii poistettavia tiedostoja
+ 1. Valitse haluamasi tiedostoryhmät ja klikkaa Poista tiedostot
+
 ### Windows 7 ja 10: Pienennä swap-levyä
 
 Swap-levyä käytetään, jos tietokoneen RAM-muisti täyttyy. Koetilan palvelimien muistivaatimukset ovat sellaisia, että swappiä ei käytännössä pitäisi tarvita ollenkaan. Swap-tiedosto on levyn juuressa oleva `pagefile.sys`.
@@ -196,12 +205,4 @@ Koetilan palvelimessa tuskin tarvitaan mahdollisuutta unitilaan (hibernointi). T
  1. Napsauta cmd.exe-kuvaketta hiiren oikealla napilla ja valitse Suorita järjestelmänvalvojana (Run as administrator)
  1. Anna komento `powercfg hibernate /off` ja paina enter
 
-### Windows 10: Vapauta tallennustilaa
-
-Tämä poistaa turhia tiedostoja.
-
- 1. Avaa Windows 10 valikko ja hae hakusanalla "Tallennustila"
- 1. Klikkaa Tallennusseuranta > Vapauta tilaa nyt
- 1. Odota, että Windows etsii poistettavia tiedostoja
- 1. Valitse haluamasi tiedostoryhmät ja klikkaa Poista tiedostot
 
