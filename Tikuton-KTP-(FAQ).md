@@ -175,3 +175,13 @@ Tämä poistaa turhia tiedostoja ja vanhat palautuspisteet (restore points).
  1. Tee sama järjestelmätiedostoille: valitse tiedostoryhmät listasta ja klikkaa OK. Service Pack -tiedostot ovat helposti useita gigatavuja.
  1. Käynnistä ohjelma vielä kerran uudelleen, mene ylläpitäjänä Järjestä järjestelmätiedostot -painikkeella. Valitse välilehti Lisää vaihtoehtoja > Järjestelmän palauttaminen ja tilannevedokset > Järjestä > Poista (More Options > System Restore and Shadow Copies > Clean up > Delete)
  1. Sulje kaikki ikkunat klikkaamalla OK-painikkeita ja vastaa vahvistuksiin myöntävästi
+
+### Windows 10: Vapauta tallennustilaa
+
+Tämä poistaa turhia tiedostoja.
+
+ 1. Avaa Windows 10 valikko ja hae hakusanalla "Tallennustila"
+ 1. Klikkaa Tallennusseuranta > Vapauta tilaa nyt
+ 1. Odota, että Windows etsii poistettavia tiedostoja
+ 1. Valitse haluamasi tiedostoryhmät ja klikkaa Poista tiedostot
+
