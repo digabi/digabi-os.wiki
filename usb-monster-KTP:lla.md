@@ -2,7 +2,7 @@
 
 Abitin version 113 KTP:lla on testimielessä USB-tikkujen massakopiointiin käytettävä [usb-monster](https://github.com/digabi/usb-monster), jonka YTL on tehnyt yo-tikkujen kirjoittamiseen. usb-monsterin voi asentaa omalle Linux-koneelle, mutta sitä voi kokeilla käynnistämällä kopiointikoneelle KTP:n.
 
- 1. Kopioi haluamasi levynkuva(t) normaalille FAT-formatoidulle USB-muistille
+ 1. Kopioi haluamasi levynkuva(t) (https://www.abitti.fi/abittiversio/) normaalille FAT-formatoidulle USB-muistille
  1. Avaa pääteikkuna: `verkko / nätet` > Ctrl-Shift-T
  1. Hankkiudu rootiksi: `sudo su -`
  1. Liitä levynkuvat sisältävä USB-muisti tietokoneeseen.
