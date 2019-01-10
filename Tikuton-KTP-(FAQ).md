@@ -136,6 +136,8 @@ rmdir /s /q "VirtualBox VMs"
 ```
 Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
 
+[Naksun](https://www.abitti.fi/naksu) hallinnassa oleva "Poista palvelin" tekee tämän.
+
 ## Poista kaikki ja aloita alusta (Linux)
 
 Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot:
@@ -145,6 +147,8 @@ cd
 rm -fR ktp/ ktp-jako/ .vagrant.d/ VirtualBox\ VMs/
 ```
 Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
+
+[Naksun](https://www.abitti.fi/naksu) hallinnassa oleva "Poista palvelin" tekee tämän.
 
 ## Nimeääkö Naksu automaattisesti tiedoston vai täytyykö backupeille tehdä esim. oma kansio ulkoiselle kiintolevylle?
 
