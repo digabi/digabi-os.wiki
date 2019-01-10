@@ -1,5 +1,15 @@
 # FAQ ongelmatilanteiden varalta
 
+## Naksu valittaa, että VirtualBoxia ei ole asennettu - mutta on se! (Linux)
+
+Naksu antaa mm. seuraavanlaisia virheilmoituksia:
+ * `Virhe: Ohjelman VBoxManage käynnistys epäonnistui. Oletko varma, että koneeseen on asennettu Oracle VirtualBox?`
+ * `Varoitus: komento epäonnistui: VBoxManage --version`
+
+Linuxissa VirtualBoxin asennuksen yhteydessä käännetään uusia kernel-moduuleita. Joissakin Linuxeissa (esim. Ubuntu) kernel-moduulit voidaan allekirjoittaa digitaalisella allekirjoituksella. Ikävä kyllä VirtualBoxin asennuksen yhteydessä käännettyjä kernel-moduuleja ei allekirjoiteta.
+
+Ratkaisu on poistaa SecureBoot palvelimesta, jolloin kernel-moduulien allekirjoitusta ei tarkisteta.
+
 ## Couldn't open file /xxx/yyy/ktp/base
 
 Saat seuraavankaltaisen virheilmoituksen, kun sanot `vagrant up`:
