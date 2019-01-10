@@ -1,5 +1,19 @@
 # FAQ ongelmatilanteiden varalta (Naksu)
 
+## Miten voi itse debugata Naksun, Vagrantin ja VirtualBoxin käynnistysongelmia?
+
+Aloita käynnistämällä Naksu komentoriviltä parametrilla `--debug`. Samat viestit kirjoitetaan kotihakemiston alla olevan ktp-hakemiston tiedostoon `naksu_lastlog.txt` (`~/ktp/naksu_lastlog.txt`).
+
+Jos et löydä ongelmaa tästä lokitiedostosta, yritä käynnistää Vagrant käsin.
+ * Avaa pääteikkuna
+ * Mene ktp-hakemistoon:
+   * Linux: `cd ~/ktp`
+   * Windows: Ensin `%HOMEDRIVE%` ja sen jälkeen `cd %HOMEPATH%\ktp`
+ * Käynnistä Vagrant:
+   * `vagrant up`
+
+Jos ongelma ei selviä näiden tulosteiden ja tämän FAQin avulla, ota yhteyttä Abitti-tukeen. Asian selvittämistä helpottaa, jos lähetät saman tien `naksu_lastlog.txt` ja mahdolliset kuvankaappaukset virheilmoituksista.
+
 ## VT-x is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
 
 Käynnistysyritys päättyy seuraavanlaiseen virheilmoitukseen:
