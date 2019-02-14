@@ -1,3 +1,8 @@
+## Usein kysytyt kysymykset (FAQ)
+
+ * [[Kokelaan kone|Kokelaan kone (FAQ)]]
+ * [[Virtuaalinen koetilan palvelin|Tikuton KTP (FAQ)]]
+
 ## Tikuton koetilan palvelin (KTP)
 
 Nämä tekniset ohjeet kertovat kuinka Linux- tai Windows-palvelimelle asennetaan tikuttoman koetilan palvelimen (KTP) vaatimat ohjelmistot (Oracle VirtualBox ja HashiCorp Vagrant). Linux-esimerkkinä käytetään Ubuntua, mutta jakeluna voi käyttää mitä tahansa VirtualBoxin ja Vagrantin tukemaa Linuxia. Sekä Abitti- että ylioppilaskokeessa sekä koetilan palvelimen että varapalvelimen on oltava keskenään samanlaisia: joko virtualisoituja tai USB-tikuilta käynnistettyjä.
