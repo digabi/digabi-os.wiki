@@ -1,6 +1,7 @@
 ## Usein kysytyt kysymykset (FAQ)
 
  * [[Kokelaan kone|Kokelaan kone (FAQ)]]
+ * [[Koetilan palvelin|Koetilan palvelin (FAQ)]]
  * [[Virtuaalinen koetilan palvelin|Tikuton KTP (FAQ)]]
 
 ## Tikuton koetilan palvelin (KTP)
