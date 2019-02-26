@@ -70,6 +70,8 @@ Jonka jälkeen voit käynnistää palvelimet samasta pääteikkunasta Naksulla.
 
 Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
 
+NIC-muuttujan arvo voi olla mitä tahansa, mitä [VBoxManagen](https://www.virtualbox.org/manual/ch08.html) `--nictype<1-N>` -parametri tukee. Oletuksena käytetään arvoa `virtio`.
+
 ## Nimeääkö Naksu automaattisesti tiedoston vai täytyykö backupeille tehdä esim. oma kansio ulkoiselle kiintolevylle?
 
 Tällä hetkellä käyttäjä voi valita tallennuspaikan muutamista Naksun tarjoamista sijainneista. Esim. ulkoisen kiintolevyn juuressa olevaan hakemistoon tallentaminen ei ole mahdollista. Naksu nimeää varmuuskopion automaattisesti (päivä ja kellonaika).
