@@ -88,6 +88,17 @@ Kopioi sen jälkeen varmuuskopio uudelleen tikulle. Muista, että voit säilytt�
 
 Parasta on tehdä kuormitustestaus, jonka avulla näet toimiiko verkko ja onko palvelin riittävän nopea. Ohjeet löytyvät [YTL:n sivuilta](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/tikuton-koetilan-palvelin-asennusohjeet).
 
+## Käynnistän Naksua ja saan ilmoituksen `Could not open log file /tmp/naksu_lastlog.txt`
+
+Naksu alkaa heti käynnistettäessä kirjoittaa lokitiedostoa. Jos käyttäjällä ei ole vielä ktp-hakemistoa kotihakemistossaan, lokitiedosto kirjoitetaan väliaikaistallennuksille varattuun tilaan (ns. temp-hakemisto). Virheilmoitus tarkoittaa, että lokitiedoston kirjoittaminen ei syystä tai toisesta onnistu.
+
+Tarkista:
+
+ * Onko käyttäjällä kirjoitusoikeus temp-hakemistoon? Linuxeissa tämä on tyypillisesti `/tmp`, Windowsissa hakemisto löytyy kirjoittamalla tiedostonhallintaan tms. `%TEMP%`
+ * Onko temp-hakemistossa jo `naksu_lastlog.txt`, jota käyttäjä ei voi ylikirjoittaa?
+
+Jos käyttäjän kotihakemistossa on ktp-hakemisto, Naksu kirjoittaa `naksu_lastlog.txt` -tiedoston sinne.
+
 ## Windows -koneen levytila on vähissä. Miten saan lisää levytilaa?
 
 ### Windows 7: Aja levyn uudelleen järjestäminen (Disk Cleanup)
