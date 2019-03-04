@@ -31,6 +31,23 @@ Ylioppilaskokeen aikana isäntäkoneen halutaan olevan mahdollisimman stabiili. 
 
 Koneessa voi olla käyttöjärjestelmätoimittajan päivityspalvelu (esim. Microsoftin Windows Update tai Linuxien paketinhallintajärjestelmät kuten `update-manager`). Päivitykset tulee ajaa isäntäpalvelimelle ennen tutkintopäivää. Tutkintopäivänä koneen tulee olla irrotettuna internetistä, jotta kone ei saa uusia päivitystehtäviä.
 
+## Mitä Naksun "Poista kokeet" ja "Poista palvelin" tekevät?
+
+"Poista kokeet" palauttaa virtuaalipalvelimen alkutilaansa. Se vastaa palvelintikkujen uudelleenkirjoitusta:
+ * Palvelimessa olevat kokeet ja kaikki pidettyihin kokeisiin liittyvät tiedot poistetaan.
+ * Jos palvelin on käynnistetty varapalvelimeksi, sen voi jälleen käynnistää varsinaiseksi palvelimeksi.
+ * Jos palvelimeen on tullut jokin toiminnan estävä vikatilanne (esim. ohjelmavirhe estää palvelimen käynnistymisen), tämä ongelma poistuu.
+
+"Poista kokeet" syöttää Vagrantille komennon `vagrant destroy`. Tällöin Vagrant palauttaa VirtualBoxiin alkuperäisen levynkuvan. Toimenpide on nopea, koska levykuvaa ei tarvitse ladata verkosta.
+
+"Poista palvelin" poistaa kaikki virtuaalikoneisiin tiedot Vagrantista ja VirtualBoxista. Se poistaa kaikki käyttöönotetut virtuaalikoneet, levynkuvat ja näiden asetukset. Ainoastaan koetehtävien ja -suoritusten siirrossa käytettävä `ktp-jako` -hakemisto säilytetään. Operaatio voi auttaa seuraavissa tilanteissa:
+ * Virtuaalikone ei useista yrityksistä (mm. isäntäpalvelimen uudelleenkäynnistyksistä) huolimatta käynnisty.
+ * `Vagrantfile`-tiedosto on rikki.
+
+"Poista palvelin" on siis raskaampi toimenpide kuin "Poista kokeet". Tämän jälkeen palvelimen uudelleenasennus joutuu lataamaan levynkuvan, koska Vagrantin omissa varastoissa tallennetut levynkuvat on poistettu.
+
+Virtuaalipalvelinongelmissa kannattaa aina ensin kokeilla "Poista kokeet" -toimintoa ensin.
+
 ## Naksu valittaa, että VirtualBoxia ei ole asennettu - mutta on se! (Linux)
 
 Naksu antaa mm. seuraavanlaisia virheilmoituksia:
