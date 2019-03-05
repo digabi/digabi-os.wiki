@@ -63,6 +63,10 @@ Linuxissa VirtualBoxin asennuksen yhteydessä käännetään uusia kernel-moduul
 
 Ratkaisu on poistaa SecureBoot palvelimesta, jolloin kernel-moduulien allekirjoitusta ei tarkisteta.
 
+## Virtuaalikone käynnistyy ongelmitta, mutta kokelaat eivät saa yhteyttä siihen
+
+Varmista, että isäntäkoneessa ei ole palomuuri päällä.
+
 ## Palvelin kaatuu, kun kokelaita tulee paljon
 
 Varmista ensin, että koneen prosessori täyttää YTL:n vaatimukset. Jos prosessori on liian tehoton, ei palvelin selviydy suuresta kokelasmäärästä.
