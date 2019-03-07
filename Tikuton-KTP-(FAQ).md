@@ -98,6 +98,12 @@ Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen,
 
 NIC-muuttujan arvo voi olla mitä tahansa, mitä [VBoxManagen](https://www.virtualbox.org/manual/ch08.html) `--nictype<1-N>` -parametri tukee. Oletuksena käytetään arvoa `virtio`.
 
+## Mitä Naksun varmuuskopiointi oikeastaan tekee?
+
+Naksun varmuuskopio tekee virtuaalipalvelimen levystä täydellisen kloonin. Varmuuskopiointitiedosto sisältää kaiken datan, mitä virtuaalipalvelimessa on. Varmuuskopion ottajan pitää vain tietää mille levylle tiedosto tallennetaan. 
+
+Ongelmatilanteessa lautakunta voi pyytää varmuuskopiotiedoston itselleen ja käynnistää virtuaalipalvelimesta täydellisen kopion. Tämä helpottaa ongelmanratkaisua.
+
 ## Nimeääkö Naksu automaattisesti tiedoston vai täytyykö backupeille tehdä esim. oma kansio ulkoiselle kiintolevylle?
 
 Tällä hetkellä käyttäjä voi valita tallennuspaikan muutamista Naksun tarjoamista sijainneista. Esim. ulkoisen kiintolevyn juuressa olevaan hakemistoon tallentaminen ei ole mahdollista. Naksu nimeää varmuuskopion automaattisesti (päivä ja kellonaika).
