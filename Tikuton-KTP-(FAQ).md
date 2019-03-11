@@ -94,7 +94,8 @@ Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` ve
 
 Jonka jälkeen voit käynnistää palvelimet samasta pääteikkunasta Naksulla.
 
-Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
+ * Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
+ * Linux: Jos asetus auttaa, kirjoita kotihakemistossa olevaan tiedoston `.profile` loppuun edellinen export-komento. Näin asetus on "pysyvä" eikä sitä tarvitse jatkossa kirjoittaa joka kerta käsin.
 
 NIC-muuttujan arvo voi olla mitä tahansa, mitä [VBoxManagen](https://www.virtualbox.org/manual/ch08.html) `--nictype<1-N>` -parametri tukee. Oletuksena käytetään arvoa `virtio`.
 
