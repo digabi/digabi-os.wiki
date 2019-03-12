@@ -28,7 +28,7 @@ Stderr: VBoxManage.exe: error: AMD-V is disabled in the BIOS (or by the host OS)
 VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole
 ```
 
-Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet päälle laittamiseen riippuvat koneen mallista, yleisellä tasolla menemällä bootin yhteydessä biosiin ja vaihtamalla ko. asetus tyypillisesti "Processor"-kohdan alta. Asetuksen nimi voi olla esimerkiksi "Intel Virtualization Technology", "Intel VT", "AMD-V" tai "Virtualization Extensions" 
+Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet päälle laittamiseen riippuvat koneen mallista, yleisellä tasolla menemällä bootin yhteydessä biosiin ja vaihtamalla ko. asetus tyypillisesti "Processor"-kohdan alta. Asetuksen nimi voi olla esimerkiksi "Intel Virtualization Technology", "Intel VT", "AMD-V" tai "Virtualization Extensions"
 
 ## Miksi isäntäpalvelinta ei saa liittää keskitettyyn ylläpitoon?
 
@@ -82,6 +82,7 @@ Windows 10:
  1. Vaihtoehtoisesti voit klikata voimassaolevan virranhallintasuunnitelman kohdalta "Muuta suunnitelman asetuksia" > "Muuta virranhallinnan lisäasetuksia".
  1. "Suorittimen virranhallinta" > "Suorittimen vähimmäistila" tulisi olla 100%.
  1. "Suorittimen virranhallinta" > "Suorittimen enimmäistila" tulisi olla 100%.
+    [[images/faq-naksu/power_settings_windows.png]]
 
 ## Palvelimen ja varapalvelimen synkronointi kestää kauan
 
@@ -109,7 +110,7 @@ NIC-muuttujan arvo voi olla mitä tahansa, mitä [VBoxManagen](https://www.virtu
 
 ## Mitä Naksun varmuuskopiointi oikeastaan tekee?
 
-Naksun varmuuskopio tekee virtuaalipalvelimen levystä täydellisen kloonin. Varmuuskopiointitiedosto sisältää kaiken datan, mitä virtuaalipalvelimessa on. Varmuuskopion ottajan pitää vain tietää mille levylle tiedosto tallennetaan. 
+Naksun varmuuskopio tekee virtuaalipalvelimen levystä täydellisen kloonin. Varmuuskopiointitiedosto sisältää kaiken datan, mitä virtuaalipalvelimessa on. Varmuuskopion ottajan pitää vain tietää mille levylle tiedosto tallennetaan.
 
 Ongelmatilanteessa lautakunta voi pyytää varmuuskopiotiedoston itselleen ja käynnistää virtuaalipalvelimesta täydellisen kopion. Tämä helpottaa ongelmanratkaisua.
 
@@ -168,7 +169,7 @@ Tämä poistaa turhia tiedostoja.
 Swap-levyä käytetään, jos tietokoneen RAM-muisti täyttyy. Koetilan palvelimien muistivaatimukset ovat sellaisia, että swappiä ei käytännössä pitäisi tarvita ollenkaan. Swap-tiedosto on levyn juuressa oleva `pagefile.sys`.
 
  1. Windows 7: Ohjauspaneeli > Järjestelmä > Järjestelmän lisäasetukset > Suorituskyky > Asetukset > Lisäasetukset-välilehti > Näennäismuisti > Muuta (Control Panel > System > Advanced system settings > Performance > Settings > Advanced-välilehti > Virtual memory > Change)
- 1. Windows 10: Asetukset > Järjestelmä > Tietoja (vasemmalla alhaalla) > Järjestelmätiedot (oikealla ylhäällä) > Suorituskyky > Asetukset > Lisäasetukset-välilehti > Näennäismuisti > Muuta 
+ 1. Windows 10: Asetukset > Järjestelmä > Tietoja (vasemmalla alhaalla) > Järjestelmätiedot (oikealla ylhäällä) > Suorituskyky > Asetukset > Lisäasetukset-välilehti > Näennäismuisti > Muuta
  1. Ruksaa Hallitse kaikkien asemien... pois päältä (Automatically manage paging...)
  1. Jos arvo "Suositeltu" on suurempi kuin 4096 Mt, tehdään muutos: Otetaan Mukautettu koko (Custom size) käyttöön seuraavin asetuksin - aloituskoko: 16 Mt, enimmäiskoko 4096 Mt
  1. Klikkaa Aseta (Set)
@@ -273,7 +274,7 @@ Jos käyttäjätunnuksessa on jotain muita merkkejä kuin a-z ja 0-9 (esim. "Jä
 ## Poista kaikki ja aloita alusta (Windows)
 
 Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot komentokehotteessa (command prompt, cmd):
- 
+
 ```
 %HOMEDRIVE%
 cd %HOMEPATH%
@@ -298,4 +299,3 @@ rm -fR ktp/ ktp-jako/ .vagrant.d/ VirtualBox\ VMs/
 Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
 
 [Naksun](https://www.abitti.fi/naksu) hallinnassa oleva "Poista palvelin" tekee tämän.
-
