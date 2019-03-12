@@ -73,7 +73,15 @@ Varmista ensin, että koneen prosessori täyttää YTL:n vaatimukset. Jos proses
 
 Seuraavaksi voit ajaa omalla koneellasi prosessorin tehoa mittaavan testin ja vertaamalla testin tulosta muiden käyttäjien samalla prosessorilla saamiin arvoihin. Jos ajat virtuaalikonetta Windowsissa, voit kokeilla [www.userbenchmark.com](http://www.userbenchmark.com/).
 
-Tarkista, että koneesi BIOSissa mahdollisesti oleva energiansäästö on pois päältä (esim. "Optimize Performance"). Jos ajat virtuaalikonetta Windowsissa, tarkista myös sen virranhallinta-asetukset.
+Tarkista, että koneesi BIOSissa mahdollisesti oleva energiansäästö on pois päältä (esim. "Optimize Performance"). Jos ajat virtuaalikonetta Windowsissa, tarkista myös sen virranhallinta-asetukset:
+
+Windows 10:
+ 1. Avaa Windowsin ohjelmavalikko ja kirjoita "virran". Avaa valinta "Virta ja lepotila".
+ 1. Klikkaa kohdasta "Lisäasetukset" > "Virran lisäasetukset"
+ 1. Jos näet virrankäyttösuunnitelman "Paras suorituskyky" valitse se.
+ 1. Vaihtoehtoisesti voit klikata voimassaolevan virranhallintasuunnitelman kohdalta "Muuta suunnitelman asetuksia" > "Muuta virranhallinnan lisäasetuksia".
+ 1. "Suorittimen virranhallinta" > "Suorittimen vähimmäistila" tulisi olla 100%.
+ 1. "Suorittimen virranhallinta" > "Suorittimen enimmäistila" tulisi olla 100%.
 
 ## Palvelimen ja varapalvelimen synkronointi kestää kauan
 
