@@ -84,6 +84,12 @@ Windows 10:
  1. "Suorittimen virranhallinta" > "Suorittimen enimmäistila" tulisi olla 100%.
     [[images/faq-naksu/power_settings_windows.png]]
 
+Ubuntu 18.04:
+ 1. Tarvitset root- tai sudo-oikeudet. Esimerkkikomennot on annettu jälkimmäisen tapauksen mukaan.
+ 1. `sudo systemctl disable ondemand`
+ 1. Käynnistä palvelin uudelleen ja katso, että ondemand-palvelu on todellakin pois päältä:
+    `systemctl status ondemand`
+
 ## Palvelimen ja varapalvelimen synkronointi kestää kauan
 
 Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1 Gbit/sek), kestää synkronoinnissa noin puoli tuntia. Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
