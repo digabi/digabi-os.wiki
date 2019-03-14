@@ -13,7 +13,7 @@ Voit tehdä osan testeistä kotona ilman tutkintoverkkoa. Täydellinen testi vaa
 
 Tämän lisäksi on testattava vielä koneen verkkolaitteiden toimivuus. Monen lukion kurssikokeissa käytetään langatonta verkkoa. Ylioppilaskokeissa käytetään lähes kaikissa lukioissa lankaverkkoa. Verkon täydellinen testaus vaatii tutkintoverkon ja koetilan palvelimen.
 
- * Klikkaa näytön oikeassa ylänurkassa olevaa maapalloa, jossa on punainen ruksi. Näetkö tilaan kuuluvat langattomat verkot? Pystytkö syöttämään verkon salasanan. Jos nämä onnistuvat, langaton verkko todennäköisesti toimii.
+ * Klikkaa näytön oikeassa ylänurkassa olevaa maapalloa, jossa on punainen ruksi. Näetkö tilaan kuuluvat langattomat verkot? Jos näet, langaton verkko todennäköisesti toimii.
  * Lankaverkon toimintaa ei voi testata ilman tutkintoverkkoa ja koetilan palvelinta.
 
 ## Miksi Abitin TI Nspire ei ymmärrä potenssimerkkiä ^?
