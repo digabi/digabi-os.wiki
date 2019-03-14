@@ -90,6 +90,8 @@ Ubuntu 18.04:
  1. Käynnistä palvelin uudelleen ja katso, että ondemand-palvelu on todellakin pois päältä:
     `systemctl status ondemand`
 
+Voit myös kokeilla kytkeä prosessorin hyperthreadingin (HT) pois päältä. Tämä tapahtuu BIOS:issa.
+
 ## Palvelimen ja varapalvelimen synkronointi kestää kauan
 
 Jos tutkintoverkko ja molempien palvelimien verkkokortit ovat vaadittua tasoa (1 Gbit/sek), kestää synkronoinnissa noin puoli tuntia. Syy tikkumaailmasta kasvaneeseen synkronointiaikaan on se, että virtuaalisen palvelimen levytila on huomattavasti USB-muistitikkua suurempi (noin 50 Gt).
