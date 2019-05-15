@@ -4,7 +4,8 @@ Abitin version 113 KTP:lla on testimielessä USB-tikkujen massakopiointiin käyt
 
  1. Lataa Etcher-levynkuva ([koe-etcher.zip](http://static.abitti.fi/etcher-usb/koe-etcher.zip) tai [ktp-etcher.zip](http://static.abitti.fi/etcher-usb/ktp-etcher.zip)).
  1. Pura lataamasi zip-tiedosto. Levynkuvat ovat tiedostoissa `Koe.img` ja `KTP.img`.
- 1. Kopioi haluamasi levynkuva(t) normaalille FAT-formatoidulle USB-muistille.
+ 1. Formatoi USB-muistitikku exFAT-formaatilla. Tämä onnistuu sekä Windows 10:lla että macOS:lla. Tämä on välttämätöntä, koska kokelaan tikun levykuva on yli 4 Gt eikä mahdu normaalille FAT-formatoidulle muistitikulle.
+ 1. Kopioi haluamasi levynkuvatiedosto(t) tälle exFAT-formatoidulle USB-muistille.
  1. Avaa pääteikkuna: `verkko / nätet` > Ctrl-Shift-T
  1. Hankkiudu rootiksi: `sudo su -`
  1. Liitä levynkuvat sisältävä USB-muisti tietokoneeseen.
