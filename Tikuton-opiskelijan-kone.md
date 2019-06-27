@@ -1,4 +1,4 @@
-# Ohjeet Abitti-kokelasimagen asentamiseksi tikuttomasti koneeseen
+# Ohjeet Abitti-opiskelijanlevynkuvan asentamiseksi tikuttomasti koneeseen
 
 1. **HUOMAUTUS! Tämä ohje on kokeellinen. Emme tue tätä kokoonpanoa esim. Abitti-tuen kautta.**
 
