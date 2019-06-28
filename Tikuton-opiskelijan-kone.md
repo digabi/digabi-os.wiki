@@ -15,7 +15,7 @@ Toinen levy voi olla esim. M.2-ssd-levy SATA-levyn rinnalla. Toinen kovalevy jä
 
 ### Asennetaan GRUB-käynnistin, jotta voit käynnistää levysi
 * Asenna Grub-käynnistys valikkoon Abitti-niminen komento
-`gedit admin:///etc/grub.d/40_abitti`
+`gedit admin:///etc/grub.d/40_custom`
 * Lisää seuraavat rivit tiedostoon:
 ```
 menuentry 'Abitti' {
