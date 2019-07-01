@@ -11,7 +11,7 @@ Toinen levy voi olla esim. M.2-ssd-levy SATA-levyn rinnalla. Toinen kovalevy jä
 
 ### Kopioidaan Abitti USB-image uudelle levylle
 * kirjoita opiskelijan Abitti-tikku
-* kopioi tikku levylle seuraavalla komennolla `dd if=/dev/sdd of=/dev/sdb bs=4M` olettaen, että tikkusi on laitteena /dev/sdd ja levysi /dev/sdb. Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaanlukien partitiointitaulut.
+* kopioi tikku levylle seuraavalla komennolla `dd if=/dev/sdX of=/dev/sdY bs=4M` olettaen, että tikkusi on laitteena /dev/sdX (esim. /dev/sdd) ja levysi /dev/sdY (esim. /dev/sdb). Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaanlukien partitiointitaulut.
 
 ### Asennetaan GRUB-käynnistin, jotta voit käynnistää levysi
 * Asenna Grub-käynnistys valikkoon Abitti-niminen komento
@@ -29,4 +29,4 @@ menuentry 'Abitti' {
 `sudo update-grub`
 
 ### Abitin päivittäminen
-Abitti päivitetään ajamalla komento `dd if=/dev/sdd of=/dev/sdb bs=4M` olettaen, että poltettu tikkusi on laitteena /dev/sdd ja levysi /dev/sdb. Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaanlukien partitiointitaulut.
+Abitti päivitetään ajamalla komento `dd if=/dev/sdX of=/dev/sdY bs=4M` olettaen, että poltettu tikkusi on laitteena /dev/sdX (esim. /dev/sdd) ja levysi /dev/sdY (esim. /dev/sdb). Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaanlukien partitiointitaulut.
