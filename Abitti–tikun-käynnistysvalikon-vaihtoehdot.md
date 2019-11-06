@@ -1,4 +1,4 @@
-Jos kokelaan tietokone, tai sen lisälaitteet, kuten langaton näppäimistö tai näyttö, eivät toimi ylimmällä vaihtoehdolla, kannattaa kokeilla kaikki käynnistysvaihtoehdot läpi ylhäältä alas. 
+Jos kokelaan tietokone, tai sen lisälaitteet, kuten langaton verkkokortti tai näyttö, eivät toimi ylimmällä vaihtoehdolla, kannattaa kokeilla kaikki käynnistysvaihtoehdot läpi ylhäältä alas. 
 
 Kokelaan tikkua käynnistettäessa näytetään seuraava valikko käynnistysvaihtoehtoja versiolla `ABITTI1945C`
 
