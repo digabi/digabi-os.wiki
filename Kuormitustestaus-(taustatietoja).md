@@ -52,3 +52,11 @@ Tähän on useita syitä:
 * Palvelin tallettaa tietokantaansa jokaisen "kokelaan" vastauksen. Lisääntyvä vastausdatamäärä voi hidastaa palvelinta, jos kaikki ei ole kunnossa.
 * Näin varmistetaan, etteivät isäntäpalvelimen virransäästöasetukset hyökkäää päälle koetilanteen "stabiloitumisen" jälkeen.
 * Joissakin verkkokorteissa on havaittu ongelmia, jotka tulevat esiin vain pidemmän käytön jälkeen.
+
+## Lisää analyysityökaluja
+
+Jos haluat seurata tarkemmin varapalvelimen synkronoinnin aiheuttamaa verkkoliikennettä, voit käynnistää kuormasimulaation monitorin myös siellä. HUOM: Nämä lukemat eivät suoraan korreloi palvelimen lokirivien kanssa, koska minuutin aikahaarukat eivät osu samaan kohtaan.
+
+ 1. Avaa `sync`-välilehti
+ 1. Avaa siihen uusi terminaali-ikkuna painamalla `Ctrl-Shift-T`
+ 1. Käynnistä komento `performance-monitor`
