@@ -6,7 +6,7 @@ Tämä tekninen dokumentti kertoo taustatietoja [koetilan palvelimen kuormituste
 
 Kuormitustestin ensimmäisessä vaiheessa koetilan palvelin synkronoituu varapalvelimelle. Tässä vaiheessa nähdään miten nopea palvelinten välinen verkko ja levyt ovat.
 
-Kun palvelimelle ladataan kuormitustestin sisältävä koe, palvelin lähettää kokelaiden koneelle testiohjelman. Se toimii kokelaan koneen kaltaisesti esittäen palvelimelle 50 kokelasta. Kokelaat lataavat palvelimelta koetehtävät ja alkavat tehdä satunnaisia tallennuksia palvelimelle kokeeseen. Kokelaat lataavat myös kokeeseen kuuluvia liite- ja mediatiedostoja neljän minuutin jälkeen.
+Kun palvelimelle ladataan kuormitustestin sisältävä koe, palvelin käynnistää kokelaiden koneilla testiohjelman. Se toimii kokelaan koneen kaltaisesti esittäen palvelimelle 50 kokelasta. Kokelaat lataavat palvelimelta koetehtävät ja alkavat tehdä satunnaisia tallennuksia palvelimelle kokeeseen. Kokelaat lataavat myös kokeeseen kuuluvia liite- ja mediatiedostoja ensimmäisen minuutin aikana ja sen jälkeen neljän minuutin välein.
 
 ## Lisätietoja verkko/nätet -ikkunan sarakkeista
 
