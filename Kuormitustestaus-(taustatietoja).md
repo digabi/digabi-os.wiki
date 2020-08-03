@@ -8,6 +8,22 @@ Kuormitustestin ensimmäisessä vaiheessa koetilan palvelin synkronoituu varapal
 
 Kun palvelimelle ladataan kuormitustestin sisältävä koe, palvelin käynnistää kokelaiden koneilla testiohjelman. Se toimii kokelaan koneen kaltaisesti esittäen palvelimelle 50 kokelasta. Kokelaat lataavat palvelimelta koetehtävät ja alkavat tehdä satunnaisia tallennuksia palvelimelle kokeeseen. Kokelaat lataavat myös kokeeseen kuuluvia liite- ja mediatiedostoja ensimmäisen minuutin aikana ja sen jälkeen neljän minuutin välein.
 
+## Miten voin lähettää kuormitustestauksen lokitiedot Abitti-tuelle?
+
+Jos haluat konsultoida Abitti-tukea virtualisoidun palvelimien kuormitustestauksen tuloksista (esim. testin vaatimukset eivät täyty), voit lähettää lokitiedot Naksun avulla Abitti-tuelle. Ohjeet löydät kuormitustestausohjeesta ([suomeksi](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/koetilan-palvelimen-kuormitustestaus), [på svenska](https://www.ylioppilastutkinto.fi/sv/studentexamen/den-digitala-studentexamen/belastningstestning-for-provlokalens-server)).
+
+Täydellisten kuormitustestitietojen lähettäminen edellyttää, että olet käyttänyt uusinta kuormitustestikoetta. Kokeen löydät em. ohjesivulta.
+
+Lokien lähettäminen edellyttää, että koetilan palvelimen isäntäkoneella on internet-yhteys.
+
+## Miten voi lähettää kuormitustestauksen lokitiedot, jos isäntäkoneella ei ole internet-yhteyttä?
+
+Naksu pakkaa saatavilla olevat lokitiedot päivämäärällä ja kellonajalla nimettyyn zip-tiedostoon, joka talletetaan ktp-jako -hakemistoon (esim. `ktp-jako/2020-07-27_18-56-01.zip`). Jos automaattinen lähetys ei onnistu, tee näin:
+
+ * Siirrä em. tiedosto johonkin käytössäsi olevaan tiedostonjakopalveluun (esim. Google Drive, Owncloud, Dropbox)
+ * Lähetä Abitti-tuelle tiedoston jakolinkki
+ * Poista tiedosto, kun Abitti-tuki on vastaanottanut sen
+
 ## Lisätietoja verkko/nätet -ikkunan sarakkeista
 
 * `I/O: X %`: Levyoperaatioiden odotteluun kuluva osuus. Ks. `top` ja yläosasta `wa` (IO-wait).
