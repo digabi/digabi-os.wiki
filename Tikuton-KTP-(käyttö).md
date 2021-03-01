@@ -1,5 +1,5 @@
 # Tikuttoman KTP:n käyttö
 
 Tämän ohjeen ajantasainen versio:
- * [Tikuttoman koetilan palvelimen käyttö](https://www.abitti.fi/naksu/)
- * [Hur man använder en sticklös provlokalsserver](https://www.abitti.fi/naksu-2/)
+ * [Abitti.fi, Koetilan palvelin](https://www.abitti.fi/fi/ohjeet/koetilan-palvelin/)
+ * [Abitti.fi, Provlokalens server](https://www.abitti.fi/sv/anvisningar/provlokalens-server/)
