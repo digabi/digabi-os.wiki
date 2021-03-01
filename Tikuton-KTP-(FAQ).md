@@ -1,6 +1,6 @@
 # FAQ ongelmatilanteiden varalta (Naksu)
 
-## Miten voi itse debugata Naksun, Vagrantin ja VirtualBoxin käynnistysongelmia?
+## Miten voi itse debugata Naksun ja VirtualBoxin käynnistysongelmia?
 
 Aloita käynnistämällä Naksu komentoriviltä parametrilla `--debug`. Samat viestit kirjoitetaan kotihakemiston alla olevan ktp-hakemiston tiedostoon `naksu_lastlog.txt` (`~/ktp/naksu_lastlog.txt`).
 
@@ -43,11 +43,9 @@ Koneessa voi olla käyttöjärjestelmätoimittajan päivityspalvelu (esim. Micro
  * Jos palvelin on käynnistetty varapalvelimeksi, sen voi jälleen käynnistää varsinaiseksi palvelimeksi.
  * Jos palvelimeen on tullut jokin toiminnan estävä vikatilanne (esim. ohjelmavirhe estää palvelimen käynnistymisen), tämä ongelma poistuu.
 
-"Poista kokeet" syöttää Vagrantille komennon `vagrant destroy`. Tällöin Vagrant palauttaa VirtualBoxiin alkuperäisen levynkuvan. Toimenpide on nopea, koska levykuvaa ei tarvitse ladata verkosta.
+"Poista kokeet" palauttaa Naksun tekemän virtuaalikoneen snapshotin "Installed". Se on otettu automaattisesti virtuaalikoneen luomisen yhteydessä. Toimenpide on nopea, koska levykuvaa ei tarvitse ladata verkosta.
 
-"Poista palvelin" poistaa kaikki virtuaalikoneisiin tiedot Vagrantista ja VirtualBoxista. Se poistaa kaikki käyttöönotetut virtuaalikoneet, levynkuvat ja näiden asetukset. Ainoastaan koetehtävien ja -suoritusten siirrossa käytettävä `ktp-jako` -hakemisto säilytetään. Operaatio voi auttaa seuraavissa tilanteissa:
- * Virtuaalikone ei useista yrityksistä (mm. isäntäpalvelimen uudelleenkäynnistyksistä) huolimatta käynnisty.
- * `Vagrantfile`-tiedosto on rikki.
+"Poista palvelin" poistaa kaikki virtuaalikoneisiin tiedot VirtualBoxista. Se poistaa kaikki käyttöönotetut virtuaalikoneet, levynkuvat ja näiden asetukset. Ainoastaan koetehtävien ja -suoritusten siirrossa käytettävä `ktp-jako` -hakemisto säilytetään. Operaatio voi auttaa, jos virtuaalikone on mennyt totaalisen jumiin.
 
 "Poista palvelin" on siis raskaampi toimenpide kuin "Poista kokeet". Tämän jälkeen palvelimen uudelleenasennus joutuu lataamaan levynkuvan, koska Vagrantin omissa varastoissa tallennetut levynkuvat on poistettu.
 
@@ -105,16 +103,7 @@ Tee seuraavat toimenpiteet:
 
 ### Ratkaisuehdotus 2 (erityisesti Ubuntu)
 
-Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Voit yrittää vaihtaa verkkokortin ajurin Intel-versioon ympäristömuuttujalla ajamalla seuraavan komennon molemmilla palvelimilla ennen käynnistystä:
- - Windows: `SET NIC=82543GC`
- - Linux: `export NIC=82543GC`
-
-Jonka jälkeen voit käynnistää palvelimet samasta pääteikkunasta Naksulla.
-
- * Jos ylläoleva toimenpide ei nopeuta synkronointia, ota yhteyttä Abitti-tukeen, niin saat ajantasaiset toimintaohjeet.
- * Linux: Jos asetus auttaa, kirjoita kotihakemistossa olevaan tiedoston `.profile` loppuun edellinen export-komento. Näin asetus on "pysyvä" eikä sitä tarvitse jatkossa kirjoittaa joka kerta käsin.
-
-NIC-muuttujan arvo voi olla mitä tahansa, mitä [VBoxManagen](https://www.virtualbox.org/manual/ch08.html) `--nictype<1-N>` -parametri tukee. Oletuksena käytetään arvoa `virtio`.
+Joillain ympäristöillä (erityisesti Ubuntu) Virtualboxin tarjoama `virtio` verkkoajuri voi olla todella hidas. Voit yrittää vaihtaa verkkokortin ajurin Intel-versioon `82545EM` Naksussa.
 
 ## Mitä Naksun varmuuskopiointi oikeastaan tekee?
 
@@ -191,119 +180,3 @@ Koetilan palvelimessa tuskin tarvitaan mahdollisuutta unitilaan (hibernointi). T
  1. Avaa ohjelmavalikko ja hae "cmd"
  1. Napsauta cmd.exe-kuvaketta hiiren oikealla napilla ja valitse Suorita järjestelmänvalvojana (Run as administrator)
  1. Anna komento `powercfg hibernate /off` ja paina enter
-
-
-
-# FAQ ongelmatilanteiden varalta (ennen Naksua)
-
-Näitä ongelmia saattoi tulla ennen [Naksun](https://www.abitti.fi/naksu) käyttöönottoa.
-
-## Couldn't open file /xxx/yyy/ktp/base
-
-Saat seuraavankaltaisen virheilmoituksen, kun sanot `vagrant up`:
-
-```
-$ vagrant up
-Bringing machine 'default' up with 'virtualbox' provider...
-==> default: Box 'base' could not be found. Attempting to find and install...
-    default: Box Provider: virtualbox
-    default: Box Version: >= 0
-==> default: Box file was not detected as metadata. Adding it directly...
-==> default: Adding box 'base' (v0) for provider: virtualbox
-    default: Downloading: base
-An error occurred while downloading the remote file. The error
-message, if any, is reproduced below. Please fix this error and try
-again.
-
-Couldn't open file /xxx/yyy/ktp/base
-```
-Tarkista, että ohjeiden mukaan kotihakemistoon (Linux: `~/ktp`, Windows: `C:\Users\yourusername\ktp`) tekemässä hakemistossa on tiedosto `Vagrantfile`. Varmimmin näet tämän antamalla komentoriviltä komennon `dir`. Jos tiedostoa ei ole, lataa se uudelleen asennusohjeen mukaisesti.
-
- * Jotkut selaimet lisäävät tiedoston perään itse päätteen `.txt`. Jos tiedoston perässä on tämä pääte, nimeä se uudelleen: `ren Vagrantfile.txt Vagrantfile`
- * Voit myös yrittää poistaa hakemiston `.vagrant` alihakemistoineen: `del /s /q .vagrant`
-
-## A Vagrant environment or target machine...
-
-Saat seuraavankaltaisen virheilmoituksen, kun sanot `vagrant up`:
-
-```
-A Vagrant environment or target machine is required to run this
-command. Run `vagrant init` to create a new Vagrant environment. Or,
-get an ID of a target machine from `vagrant global-status` to run
-this command on. A final option is to change to a directory with a
-Vagrantfile and to try again.
-```
-Todennäköisesti et ole ktp-hakemistossa, johon kopioit `Vagrantfile`-tiedoston.
-Mene tähän hakemistoon:
- - Windows: Anna komennot `%HOMEDRIVE%` ja `cd "%HOMEPATH%\ktp"`
- - Linux: Anna komento `cd ~/ktp`
-ja sano uudelleen `vagrant up`
-
-## The host path of the shared folder is missing: ~/ktp-jako
-
-Olet tehnyt jakokansion `ktp-jako` jonnekin muualle kuin kotihakemiston alle. Linuxissa pääset kotihakemistoosi kirjoittamalla komentoriville `cd`. Windowsissa näet kotihakemiston polun kirjoittamalla `echo %HOMEDRIVE%%HOMEPATH%`.
-
-## VBoxManage.exe: error: --macaddress: RTGetOpt: Command line option needs argument
-
-Jos kyseessä on Windows-kone, aja `vagrant up` uudelleen.
-
-## Windows 7: Sanon "vagrant up", mutta mitään ei tapahdu!
-
-Kokeile `vagrant up --debug`, niin saat lisätietoa:
-
-```
-DEBUG loader: Loading from: root (cache)
-DEBUG loader: Configuration loaded successfully, finalizing and returning
-DEBUG push: finalizing
- INFO subprocess: Starting process: ["C:\\Windows\\System32\\WindowsPowerShell\\
-v1.0\\/powershell.EXE", "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionP
-olicy", "Bypass", "-Command", "$PSVersionTable.PSVersion.Major"]
- INFO subprocess: Command not in installer, restoring original environment...
-DEBUG subprocess: Selecting on IO
-DEBUG subprocess: stdout: 2
-```
-
-Windows 7:n mukana tuleva PowerShell on päivitettävä. Asenna esim. 4.0 , joka löytyy Windows Management Framework 4.0:sta (myös versio 5 on jo ilmestynyt). Saatat joutua asentamaan myös .NET 4.5:n. [Nämä ohjeet](http://mikefrobbins.com/2015/01/08/how-to-check-the-powershell-version-and-install-a-new-version/) ovat hiukan vanhat, mutta toimivat silti.
-
-## Windows: Incompatible character encodings
-
-Käynnistettäessä `vagrant up` tulee kymmeniä rivejä virheilmoitusta. Yläosassa näkyy esim.
-
-```
-Bringing machine 'default' up with 'virtualbox' provider...
-==> default: Importing base box 'digabi/ktp-qa'...
-C:/HashiCorp/Vagrant/[tekstiä poistettu]: in 'join': incompatible character encodings: Windows-1252 and UTF-8
-```
-
-Mainitut merkistöt voivat poiketa yllä olevasta.
-
-Jos käyttäjätunnuksessa on jotain muita merkkejä kuin a-z ja 0-9 (esim. "Järjestelmänvalvoja"), luo koneeseen uusi käyttäjä sellaisella käyttäjätunnuksella, jossa on vain amerikkalaisia merkkejä. Aja virtuaalikonetta tällä käyttäjätunnuksella. Käyttäjällä ei tarvitse olla ylläpitäjän oikeuksia.
-
-## Poista kaikki ja aloita alusta (Windows)
-
-Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot komentokehotteessa (command prompt, cmd):
-
-```
-%HOMEDRIVE%
-cd %HOMEPATH%
-rmdir /s /q .vagrant.d
-rmdir /s /q .VirtualBox
-rmdir /s /q ktp
-rmdir /s /q ktp-jako
-rmdir /s /q "VirtualBox VMs"
-```
-Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
-
-[Naksun](https://www.abitti.fi/naksu) hallinnassa oleva "Poista palvelin" tekee tämän.
-
-## Poista kaikki ja aloita alusta (Linux)
-
-Jos haluat päästä eroon kaikista ko. käyttäjän virtuaalikoneista, anna seuraavat komennot:
-
-```
-cd
-rm -fR ktp/ ktp-jako/ .vagrant.d/ VirtualBox\ VMs/
-```
-Nämä komennot eivät poista VirtualBox- ja Vagrant-asennuksia. Tämän jälkeen voidaan aloittaa uusi asennus asennusohjeen mukaisesti luomalla hakemistot `ktp` ja `ktp-jako` jne.
-
-[Naksun](https://www.abitti.fi/naksu) hallinnassa oleva "Poista palvelin" tekee tämän.
