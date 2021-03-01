@@ -1,6 +1,5 @@
 # Tikuttoman KTP:n asennus ja käynnistys Ubuntulla
 
 Tämän ohjeen ajantasainen versio:
-
- * [Tikuttoman koetilan palvelimen asennus ja käynnistus Ubuntulla](https://www.abitti.fi/naksu/)
- * [Installation av sticklös provlokalsserver med Ubuntu](https://www.abitti.fi/naksu-2/)
+ * [Abitti.fi, Koetilan palvelin](https://www.abitti.fi/fi/ohjeet/koetilan-palvelin/)
+ * [Abitti.fi, Provlokalens server](https://www.abitti.fi/sv/anvisningar/provlokalens-server/)
