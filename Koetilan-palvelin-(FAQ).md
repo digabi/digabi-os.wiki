@@ -2,11 +2,10 @@
 
 ## Miten näen mikä on koetilan palvelimen versio?
 
- 1. Käynnistä koetilan palvelin
- 1. Mene pääteikkunaan (`verkko/nätet`)
- 1. Paina Ctrl-Shift-T ja saat uuteen välilehteen pääteikkunan
- 1. Anna komento `sudo blkid /dev/sda2`
- 1. `LABEL`-arvo kertoo palvelimen version, jota voit verrata [muutoslokin](https://www.abitti.fi/fi/paivitykset/parannukset/digabios-palvelintikku-opiskelijan-tikku/) versiotietoihin
+Tähän on kaksi tapaa:
+
+ * Liitä palvelintikku tietokoneeseen. Linux ja Windows 10 näyttävät versiokoodin median nimessä.
+ * Versionumero on työpöydällä.
 
 ## Varapalvelin ei näytä synkronoinnin kestoa
 
@@ -40,6 +39,16 @@ Lokitietoja saatetaan pyytää jonkin ongelmatapauksen selvittelyn yhteydessä.
  1. Lähetä YTL:lle siirtotikulta löytyvä lokipaketti `logit.tgz`
 
 ### Virtuaalipalvelimen ohje
+
+ 1. Yhdistä palvelin internetiin. Jos tämä ei ole mahdollista, lue edelleen.
+ 1. Käynnistä Naksu.
+ 1. "Näytä hallintaominaisuudet" > "Lähetä lokitiedot Abitti-tukeen"
+ 1. Jos palvelimella ei ollut internet-yhteyttä, löydät lokitiedot Naksun ilmoittamasta paikasta. Siirrä ne johonkin pilvipalveluun ja jaa latauslinkki Abitti-tuelle (ks. seuraava).
+ 1. Lähetä Abitti-tukeen Naksun antama aikaleima ja kerro omin sanoin, mikä konetta vaivaa: mitä teit, mitä odotit tapahtuvan ja mitä tapahtui. Kuvat ja videot helpottavat Abitti-tukea ymmärtämään mitä tapahtui ja ne voivat kertoa asiantuntijoille jotain sellaista, mitä et itse pannut merkille.
+
+### Virtuaalipalvelimen ohje (ilman Naksua)
+
+Käytä tätä vaihtoehtoa vain silloin, jos Naksu ei jostain syystä ole käytettävissä. Naksun avulla lähetetty lokipaketti on helpompi käsitellä Abitti-tuessa ja sisältää muitakin ongelmanratkaisussa hyödyllisiä tietoja.
 
  1. Siirry KTP:lla terminaali-ikkunaan (klikkaa yläpalkin tekstiä "verkko/nätet")
  1. Avaa uusi välilehti painamalla Shift+Ctrl+T
