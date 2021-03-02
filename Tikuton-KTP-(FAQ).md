@@ -138,6 +138,24 @@ Tarkista:
 
 Jos käyttäjän kotihakemistossa on ktp-hakemisto, Naksu kirjoittaa `naksu_lastlog.txt` -tiedoston sinne.
 
+## Windows - Error relaunching VirtualBox VM process: 5
+
+Naksu asentaa palvelimen, mutta käynnistysyritys tuottaa seuraavanlaisen virheilmoituksen:
+
+[[images/faq-naksu/vb_error_5_windows.png]]
+
+```
+Error relaunching VirtualBox VM process: 5
+Command line:
+'xxxxxxx-xxxx-xxx-xxxx-xxxxxxxxxxxx-suplib-3rdchild --comment NaksuAbittiKTP --startvm xxxxxxx-xxxx-xxx-xxxx-xxxxxxxxxxxx --no-startvm-errormsgbox...'
+Please try reinstalling VirtualBox.
+
+where subR3HardenedWinreSpawn what: 5
+VERR_INVALID_NAME (-104) - Invalid (malformed) file/path name.
+```
+
+Koneessa oleva tietoturvaohjelmisto on kytkettävä pois päältä. HP:n tietokoneissa valmiiksi asennettuna ja päällä oleva SureSense-ohjelma aiheuttaa tällaista.
+
 ## Windows -koneen levytila on vähissä. Miten saan lisää levytilaa?
 
 ### Windows 7: Aja levyn uudelleen järjestäminen (Disk Cleanup)
