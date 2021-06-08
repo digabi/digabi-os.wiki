@@ -8,8 +8,8 @@
 
 Ohjeet tikuttoman koetilan palvelimen asentamiseen:
 
- * [Ohjeet suomeksi](https://www.ylioppilastutkinto.fi/ylioppilastutkinto/digitaalinen-ylioppilastutkinto/tikuton-koetilan-palvelin-asennusohjeet)
- * [Instruktioner på svenska](https://www.ylioppilastutkinto.fi/sv/studentexamen/den-digitala-studentexamen/provlokalsserver-utan-usb-minne-installation)
+ * [Ohjeet suomeksi](https://www.abitti.fi/fi/ohjeet/koetilan-palvelin/)
+ * [Instruktioner på svenska](https://www.abitti.fi/sv/anvisningar/provlokalens-server/)
 
 Abitti-tuki auttaa asennusongelmissa: abitti@ylioppilastutkinto.fi.
 
