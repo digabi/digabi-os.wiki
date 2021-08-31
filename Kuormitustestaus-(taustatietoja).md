@@ -76,3 +76,43 @@ Jos haluat seurata tarkemmin varapalvelimen synkronoinnin aiheuttamaa verkkoliik
  1. Avaa `sync`-välilehti
  1. Avaa siihen uusi terminaali-ikkuna painamalla `Ctrl-Shift-T`
  1. Käynnistä komento `performance-monitor`
+
+## Palvelinten välisen verkkoliikenteen nopeuden selvittäminen iperf3:lla
+
+`iperf3` on sovellus, jolla on helppo mitata palvelimen ja varapalvelimen välisen verkkoliikenteen nopeus. Testiä voi käyttää parhaiden verkkoasetusten etsimiseen, jos kuormitustesti viittaa ongelmiin nimenomaan verkkoliikenteen nopeudessa.
+
+Tee näin:
+
+ 1. Avaa koetilan palvelimella `verkko/nätet`-välilehti
+ 1. Avaa koetilan varapalvelimella `sync`-väliehti
+ 1. Avaa molempiin uusi terminaali-ikkuna painamalla `Ctrl-Shift-T`
+ 1. Anna koetilan palvelimella komento `iperf3 -s`
+ 1. Anna koetilan varapalvelimella komento `iperf3 -c 10.10.0.1`, jolloin varapalvelin alkaa lähettää dataa palvelimelle. Kiinnostava sarake on `Bitrate`. 1 gigabitin verkolla siedettävät nopeudet ovat noin 700 Mbit sekunnissa.
+ 1. Anna sen jälkeen koetilan varapalvelimella komento `iperf3 -c 10.10.0.1 -R`, jolloin palvelin alkaa lähettää dataa varapalvelimelle. 
+
+Vaikka normaalikokeessa dataa siirretään nimenomaan palvelimelta varapalvelimelle, kannattaa nopeudet testata molempiin suuntiin. Voihan olla, että varapalvelinta tarvitaan ihan oikeasti.
+
+Tässä esimerkkitulostus palvelimien välillä olevalla suoralla kaapelilla 1 gigabitin verkkokorteilla:
+
+```
+igabi@ktp2:~$ iperf3 -c 10.10.0.1
+Connecting to host 10.10.0.1, port 5201
+[  5] local 10.10.0.2 port 34994 connected to 10.10.0.1 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  87.5 MBytes   733 Mbits/sec    0   67.0 KBytes       
+[  5]   1.00-2.00   sec  90.6 MBytes   761 Mbits/sec    0   67.0 KBytes       
+[  5]   2.00-3.00   sec  91.9 MBytes   770 Mbits/sec    0   67.0 KBytes       
+[  5]   3.00-4.00   sec  90.8 MBytes   762 Mbits/sec    0   67.0 KBytes       
+[  5]   4.00-5.00   sec  89.9 MBytes   754 Mbits/sec    0   67.0 KBytes       
+[  5]   5.00-6.00   sec  88.7 MBytes   744 Mbits/sec    0   67.0 KBytes       
+[  5]   6.00-7.00   sec  87.3 MBytes   732 Mbits/sec    0   67.0 KBytes       
+[  5]   7.00-8.00   sec  89.0 MBytes   747 Mbits/sec    0   67.0 KBytes       
+[  5]   8.00-9.00   sec  88.7 MBytes   744 Mbits/sec    0   67.0 KBytes       
+[  5]   9.00-10.00  sec  89.3 MBytes   749 Mbits/sec    0   67.0 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec   894 MBytes   750 Mbits/sec    0             sender
+[  5]   0.00-10.04  sec   893 MBytes   746 Mbits/sec                  receiver
+
+iperf Done.
+```
