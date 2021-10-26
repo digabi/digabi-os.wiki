@@ -27,7 +27,7 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
    ```
    #!/bin/bash 
 
-   ABITTI_URL=http://localhost:8080/koe-etcher.zip 
+   ABITTI_URL=http://localhost:8080/koe-etcher.zip  
    TEMP_PATH=`mktemp -d` 
    CURRENT_PATH=`pwd` 
 
@@ -83,7 +83,7 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
 
 Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kopioitava koneen sisäisen levyn jollekin levyosiolle hakemistoon `/live` (siis levyn juureen). Osion tiedostojärjestelmä voi olla esim. VFAT, ext2-4 tai NTFS. Abitin päivitys uuteen versioon tarkoittaa `live/` -hakemiston korvaamista uuden version levynkuvasta puretulla hakemistolla.
 
-### Abitti koneen ensisijaisen Ubuntu/Debian Linux -käyttäjärjestelmän rinnalla (Grub)
+### Abitti ensisijaisen Ubuntu/Debian Linux -käyttäjärjestelmän rinnalla (Grub)
 
  1. Kopioidaan hakemisto `./live` Linuxin `/live` -hakemistoksi\
     `$ sudo mv ./live /live`
@@ -118,7 +118,7 @@ $ sudo sed s/GRUB_TIMEOUT/#GRUB_TIMEOUT/g -i /etc/default/grub
 $ sudo update-grub
 ```
 
-### Abitti isäntäkoneen Windows-käyttöjärjestelmän rinnalla (Grub)
+### Abitti ensisijaisen Windows-käyttöjärjestelmän rinnalla (Grub)
 
 Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) avoimen lähdekoodin Grub-bootloaderilla, joka käynnistää joko Windowsin tai Abitin.
 
@@ -177,7 +177,7 @@ Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) a
 
     Käyttäjien ei tarvitse nähdä saati päästä muokkaamaan hakemistoja `c:\grub` ja `c:\live`. 
 
-## Kahden kiintolevyn ratkaisu
+## Abitti ensisijaisen käyttöjärjestelmän rinnalla omalla kiintolevyllään
 
 Tässä ohjeessa asennetaan Linux Ubuntu -käyttöjärjestelmän rinnalle Abitti-opiskelijan-tikkuimage, siten että se on koneen toisella kovalevyllä. Tässä kokoonpanossa koneessa on siis kaksi kiintolevyä.
 
