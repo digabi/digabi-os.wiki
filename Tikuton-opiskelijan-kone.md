@@ -4,7 +4,7 @@
  * Näille menetelmille ei anneta käyttäjätukea YTL:stä esim. Abitti-tuen kautta.
  * Jos käytät koneen sisäiselle levylle asennettu Abittia kurssikokeissa, varmista koneen käynnistyminen myös USB-tikulta. **Koneen sisäiselle levylle asennettua Abittia ei voi käyttää ylioppilaskokeessa.**
 
-## Abitti koneen varsinaisen käyttöjärjestelmän levyjärjestelmässä
+## Abitti koneen ensisijaisen käyttöjärjestelmän levyjärjestelmässä
 
 Tässä ohjeessa
  * kerrotaan, miten Abitin levynkuvasta purettavat tiedostot asennetaan koneen ensisijaisen käyttöjärjestelmän (esim. Windows 10 tai Linux) tiedostojärjestelmään
@@ -88,7 +88,7 @@ Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kop
  1. Kopioidaan hakemisto `./live` Linuxin `/live` -hakemistoksi\
     `$ sudo mv ./live /live`
 
-    Abitin Linux etsii käynnistyessään tiedostoja hakemistosta `/live`, joten nimellä on tässä tapauksessa väliä. 
+    Abitin Linux etsii käynnistyessään tiedostoja hakemistosta `/live`, joten nimellä on tässä tapauksessa väliä. Ohjeet hakemiston `./live/` luomiseksi ovat Asennustiedostojen hakeminen -kohdasssa.
 
  1. Lisätään Grubiin tiedosto Abitti-käynnistysvaihtoehdolle
     ```
@@ -117,6 +117,65 @@ Mikäli käynnistysvalikkoa ei näy voit kokeilla painaa ESC-näppäintä koneen
 $ sudo sed s/GRUB_TIMEOUT/#GRUB_TIMEOUT/g -i /etc/default/grub 
 $ sudo update-grub
 ```
+
+### Abitti isäntäkoneen Windows-käyttöjärjestelmän rinnalla (Grub)
+
+Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) avoimen lähdekoodin Grub-bootloaderilla, joka käynnistää joko Windowsin tai Abitin.
+
+ 1. Kopioidaan `./live/` hakemisto jonkin levyjärjestelmän juureen, yleensä hakemistoon `C:\`. Abitin Linux etsii käynnistyessään tiedostoja hakemistosta `/live`, joten nimellä on tässä tapauksessa väliä. Ohjeet hakemiston `./live/` luomiseksi ovat Asennustiedostojen hakeminen -kohdasssa.
+
+ 1. Tee Grubin asetushakemisto `grub.cfg` jonkin levyjärjestelmän juuressa olevaan grub-hakemistoon, yleensä `C:\grub\grub.cfg`.
+    Asetustiedoston sisältö riippuu koneen konfiguraatiosta. Tässä esimerkki tiedoston minimisisällöksi, kun käytetään EFI-boottia:
+    ```
+    menuentry 'Windows' { 
+      search -s root -f /EFI/Microsoft/Boot/bootmgfw.efi 
+      chainloader /EFI/Microsoft/Boot/bootmgfw.efi 
+      boot 
+    } 
+
+    menuentry 'Abitti' { 
+      search -s root -f /live/grub/grub.cfg 
+      configfile /live/grub/grub.cfg 
+    }
+    ```
+
+    Windows-konfiguraatio pyrkii ensin etsimään levyosion, joka sisältää Windowsin bootloaderin ja käynnistämään sen.
+
+    Abitti-konfiguraatio pyrkii samoin etsimään levyjärjestelmän, jossa on tiedosto `/live/grub/grub.cfg`. Kun se löytyy, sitä käytetään uutena grubin konfiguraatiotiedostona.
+
+    Käynnistysvaihtoehtojen muokkauksen suoraan käynnistysvalikossa voi estää suojaamalla ne salasanalla. Lisätietoja [grubin ohjeista](https://www.gnu.org/software/grub/manual/grub/html_node/Authentication-and-authorisation.html#Authentication-and-authorisation). 
+
+ 1. Lataa grub-for-windows (https://ftp.gnu.org/gnu/grub/, esim. “grub-2.06-for-windows.zip”) ja pura se haluamaasi sijaintiin. Tämän hakemiston sijaintia tarvitaan vain bootloaderin asennuksen ajan eli seuraavassa vaiheessa.
+
+ 1. Asenna Grub.
+
+    Tässä on ainakin kaksi vaihtoehtoa riippuen siitä, käynnistetäänkö kone EFI:llä vai Lecagy Bootilla (BIOS). Esimerkkilaitteen Windows käynnistetään EFI:llä, joten asennetaan grub 64-bittisenä EFI-versiona.
+    * Avaa Windowsissa Administrator Command Prompt. 
+    * Kytke koneen EFI-osio tiedostojärjestelmään. Voit korvata P:n millä tahansa vapaalla levyasemalla.\
+      `mountvol p: /s`
+    * Siirry hakemistoon, johon purit `grub-for-windows` -paketin. Asenna grubin EFI-versio:\
+      `grub-install.exe --boot-directory=c:\grub --efi-directory=p: --target=x86_64-efi`
+
+      `c:\grub` viittaa hakemistoon, jossa `grub.cfg` sijaitsee. `p:` viittaa hakemistoon, johon koneen EFI-osio on kytketty.
+
+      Tämän jälkeen koneen EFI-käynnistysvaihtoehtoihin ilmestyy Windows Boot Managerin lisäksi grub. 
+
+    Jos koneessa ei ole EFI-käynnistystä, voit asentaa grubin BIOS-versiona.
+    * Avaa Administrator Command Prompt. 
+    * Asenna grubin Legacy/BIOS-versio:\
+      `grub-install.exe --boot-directory=c:\grub --target=i386-pc //./PHYSICALDRIVE1`
+
+      `c:\grub` viittaa hakemistoon, jossa `grub.cfg` sijaitsee. `//.//PHYSICALDRIVE1` viittaa koneen ensimmäiseen sisäiseen levyyn (ei siis levyosioon), jonka MBR:lle Grub asentuu.
+
+ 1. Korvaa Windows Boot Manager Grubilla (EFI)
+
+    Jos asensit EFI-käynnistyvaihtoehdon, vaihda koneen BIOS/UEFI-asetuksista Grubin prioriteetti Windows Boot Managerin edelle. Ikävä kyllä YTL:n tiedossa ei ole Windows-komentorivityökalua, jolla voi muokata EFI-käynnistysjärjestystä. 
+
+    Muutoksen jälkeen EFI lataa grubin, joka esittää käyttäjälle tiedostossa `/grub/grub.cfg` rakennetun valikon. 
+
+ 1. Rajoita käyttäjien oikeuksia 
+
+    Käyttäjien ei tarvitse nähdä saati päästä muokkaamaan hakemistoja `c:\grub` ja `c:\live`. 
 
 ## Kahden kiintolevyn ratkaisu
 
