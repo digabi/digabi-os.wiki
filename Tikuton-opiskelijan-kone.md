@@ -179,29 +179,11 @@ Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) a
 
 ## Abitti ensisijaisen käyttöjärjestelmän rinnalla omalla kiintolevyllään
 
-Tässä ohjeessa asennetaan Linux Ubuntu -käyttöjärjestelmän rinnalle Abitti-opiskelijan-tikkuimage, siten että se on koneen toisella kovalevyllä. Tässä kokoonpanossa koneessa on siis kaksi kiintolevyä.
+Jos koneessa on kaksi fyysistä levyä, voidaan Abitti asentaa myös omalle levylleen. Toinen levy voi olla esim. M.2-ssd-levy ensisijaisen käyttöjärjestelmän sisältävän SATA-levyn rinnalla. Toinen kiintolevyn jätetään tässä ohjeessa vain Abitin käyttöön, joten se voi olla kooltaan hyvin pieni (esim. 16 Gt).
 
-Toinen levy voi olla esim. M.2-ssd-levy SATA-levyn rinnalla. Toinen kiintolevyn jätetään tässä ohjeessa vain Abitin käyttöön, joten se voi olla kooltaan hyvin pieni (esim. 16 Gt).
+Asennus tehdään kuten yllä:
+ * rinnakkaiselle levylle tehdään levyjärjestelmä, jota ensisijainen käyttöjärjestelmä tukee (esim. ext4 tai NTFS)
+ * levyjärjestelmälle tehdään hakemistot `/grub` ja `/live`, joihin luodaan yllä olevan ohjeen mukainen sisältö
+ * bootloader konfiguroidaan yllä olevan ohjeen mukaisesti
 
-### Kopioidaan Abitti USB-image uudelle levylle
-1. Kirjoita opiskelijan Abitti-tikku.
-2. Kopioi tikku levylle seuraavalla komennolla `dd if=/dev/sdX of=/dev/sdY bs=4M` olettaen, että tikkusi on laitteena /dev/sdX (esim. /dev/sdd) ja levysi /dev/sdY (esim. /dev/sdb). Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaan lukien osiotaulut.
-
-### Asennetaan GRUB-käynnistin
-* Asenna Grub-käynnistysvalikkoon 'Abitti'-niminen komento
-`gedit admin:///etc/grub.d/40_custom`
-* Lisää seuraavat rivit tiedostoon:
-```
-menuentry 'Abitti' {
-    insmod chain
-    set root='(hd1)'
-    chainloader +1
-}
-```
-  Voit tarkistaa Grubin käynnistysvalikosta käskyllä `c` ja `ls` käytössä olevat kiintolevyt. Tässä oletetaan, että bootattava levy on toisena laitteena.
-* Päivitetään Grubin valikko
-`sudo update-grub`
-
-### Abitin päivittäminen
-
-Abitti päivitetään ajamalla komento `dd if=/dev/sdX of=/dev/sdY bs=4M` olettaen, että poltettu tikkusi on laitteena /dev/sdX (esim. /dev/sdd) ja levysi /dev/sdY (esim. /dev/sdb). Huom! Komento tuhoaa kohdelevyn kaikki tiedot mukaan lukien osiotaulut.
+Abitin päivitys uuteen versioon tarkoittaa `live/` -hakemiston korvaamista uuden version levynkuvasta puretulla hakemistolla. Toisen levyn sisältämän levyjärjestelmän on oltava kytkettynä vain päivityksen aikana.
