@@ -10,8 +10,6 @@ Tässä ohjeessa
  * kerrotaan, miten Abitin levynkuvasta purettavat tiedostot asennetaan koneen ensisijaisen käyttöjärjestelmän (esim. Windows 10 tai Linux) tiedostojärjestelmään
  * annetaan esimerkkejä koneen bootloaderin konfiguroinnista siten, että se voi ladata ensisijaisen käyttöjärjestelmän lisäksi Abitin
 
-Huom! Tällä hetkellä jaettavassa Abitti-versiossa ABITTI2140K ei ole tukea Abitin käynnistämiselle NTFS-levyjärjestelmältä. Tämä ominaisuus lisätään seuraavaan Abitti-versioon.
-
 ### Asennustiedostojen hakeminen Linuxissa ja Windowsissa (WSL)
 
 Ensimmäisessä vaiheessa Abitti-levynkuvasta haetaan ensijaiseen käyttöjärjestelmään (Linux, Windows) kopioitavat tiedostot. Nämä vaiheet on tehtävä aina uuden Abitti-version julkistamisen yhteydessä.
