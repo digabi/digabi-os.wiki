@@ -96,7 +96,7 @@ Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kop
 
  1. Päivitetään Abitti-käynnistysvaihtoehdon määrittelyt
     ```
-    $ sudo cat <<EOF  
+    $ sudo bash -c "cat >/etc/grub.d/11_abitti" <<EOF  
     menuentry 'Abitti' {  
       search -s root -f /live/grub/grub.cfg 
       configfile /live/grub/grub.cfg  
