@@ -38,7 +38,7 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
    if [ -z "$1" ]; then 
      # Download koe-etcher.zip 
      wget -O $TEMP_PATH/koe-etcher.zip $ABITTI_URL 
-     if [ $? -ne 0]; then 
+     if [ $? -ne 0 ]; then 
        echo "Failed to download $ABITTI_URL. Exit code: $?" 
        exit 1 
      fi 
