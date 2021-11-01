@@ -25,7 +25,7 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
    ```
    #!/bin/bash 
 
-   ABITTI_URL=http://localhost:8080/koe-etcher.zip  
+   ABITTI_URL=https://static.abitti.fi/etcher-usb/koe-etcher.zip
    TEMP_PATH=`mktemp -d` 
    CURRENT_PATH=`pwd` 
 
