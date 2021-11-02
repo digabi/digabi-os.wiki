@@ -152,9 +152,8 @@ Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) a
     * Kytke koneen EFI-osio tiedostojärjestelmään. Voit korvata P:n millä tahansa vapaalla levyasemalla.\
       `mountvol p: /s`
     * Siirry hakemistoon, johon purit `grub-for-windows` -paketin. Asenna grubin EFI-versio:\
-      `grub-install.exe --boot-directory=c:\grub --efi-directory=p: --target=x86_64-efi`
-
-      `c:\grub` viittaa hakemistoon, jossa `grub.cfg` sijaitsee. `p:` viittaa hakemistoon, johon koneen EFI-osio on kytketty.
+      `grub-install.exe --boot-directory=c:\ --efi-directory=p: --target=x86_64-efi`
+      * `--boot-directory` viittaa hakemistoon, johon grub asentaa tiedostojaan. Tässä tapauksessa tiedostot asentuvat hakemistoon `C:̈́\grub`, jossa `grub.cfg` sijaitsee.
 
       Tämän jälkeen koneen EFI-käynnistysvaihtoehtoihin ilmestyy Windows Boot Managerin lisäksi grub. 
 
