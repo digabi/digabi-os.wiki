@@ -158,12 +158,21 @@ Tässä esimerkissä korvataan Windowsin oma bootloader (Windows Boot Manager) a
 
       Tämän jälkeen koneen EFI-käynnistysvaihtoehtoihin ilmestyy Windows Boot Managerin lisäksi grub. 
 
-    Jos koneessa ei ole EFI-käynnistystä, voit asentaa grubin BIOS-versiona.
+    Jos koneessa ei ole EFI-käynnistystä, voit asentaa grubin Legacy/MBR/BIOS-versiona.
     * Avaa Administrator Command Prompt. 
     * Asenna grubin Legacy/BIOS-versio:\
-      `grub-install.exe --boot-directory=c:\grub --target=i386-pc //./PHYSICALDRIVE1`
+      `grub-install.exe --boot-directory=c:\ --target=i386-pc //./PHYSICALDRIVE0`
+      * `--boot-directory` viittaa hakemistoon, johon grub asentaa tiedostojaan. Tässä tapauksessa tiedostot asentuvat hakemistoon `C:̈́\grub`, jossa `grub.cfg` sijaitsee.
+      * `//./PHYSICALDRIVE0` viittaa koneen ensimmäiseen sisäiseen levyyn (ei siis levyosioon), jonka MBR:lle Grub asentuu.
+      * Muuta `grub.cfg`:ssa olevaa Windows-määrittelyä seuraavasti:
+        ```
+        menuentry 'Windows' { 
+          search -s root -f /Windows 
+          chainloader +1 
+          boot 
+        } 
+        ```
 
-      `c:\grub` viittaa hakemistoon, jossa `grub.cfg` sijaitsee. `//.//PHYSICALDRIVE1` viittaa koneen ensimmäiseen sisäiseen levyyn (ei siis levyosioon), jonka MBR:lle Grub asentuu.
 
  1. Korvaa Windows Boot Manager Grubilla (EFI)
 
