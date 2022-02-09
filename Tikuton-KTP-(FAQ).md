@@ -140,6 +140,20 @@ Tarkista:
 
 Jos käyttäjän kotihakemistossa on ktp-hakemisto, Naksu kirjoittaa `naksu_lastlog.txt` -tiedoston sinne.
 
+## Windows - Naksu väittää, että Windows Hypervisor on päällä
+
+Käynnistettäessä Naksu tunnustelee, onko koneessa Windows Hypervisor -ominaisuutta. Tämän on havaittu aiheuttavan joissakin erikoistilanteissa ongelmia VirtualBoxille ja siksi Hypervisor kannattaa poistaa koneesta.
+
+Tee näin:
+ * Avaa Windowsin asetukset
+ * Etsi hakutoiminnolla "turn windows" ja valitse "Turn Window features on or off"
+ * Etsi "Windows Hypervisor Platform" > Poista sen valinta (ruksi pois) > OK
+
+Voit joutua myös poistamaaan Windows Defenderistä "core isolation" -toiminnon:
+ * Avaa Windowsin asetukset
+ * Etsi hakutoiminnolla "windows security" ja valitse "Windows Security"
+ * Device security > Core isolation > Core isolation details > kaikki vaihtoehdot pois päältä
+
 ## Windows - Error relaunching VirtualBox VM process: 5
 
 Naksu asentaa palvelimen, mutta käynnistysyritys tuottaa seuraavanlaisen virheilmoituksen:
