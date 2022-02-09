@@ -61,6 +61,8 @@ Linuxissa VirtualBoxin asennuksen yhteydessä käännetään uusia kernel-moduul
 
 Ratkaisu on poistaa SecureBoot palvelimesta, jolloin kernel-moduulien allekirjoitusta ei tarkisteta.
 
+Lisää ratkaisuehdotuksia löytyy [YTL-Linuxin ohjeista](https://github.com/digabi/ytl-linux/blob/main/INSTALL.md#what-to-do-if-naksu-complains-about-unloaded-kernel-modules).
+
 ## Virtuaalikone käynnistyy ongelmitta, mutta kokelaat eivät saa yhteyttä siihen
 
 Varmista, että isäntäkoneessa ei ole palomuuri päällä.
