@@ -9,10 +9,9 @@ Jos et löydä ongelmaa tästä lokitiedostosta, yritä käynnistää Vagrant k�
  * Mene ktp-hakemistoon:
    * Linux: `cd ~/ktp`
    * Windows: Ensin `%HOMEDRIVE%` ja sen jälkeen `cd %HOMEPATH%\ktp`
- * Käynnistä Vagrant:
-   * `vagrant up`
+ * Käynnistä virtuaalipalvelin Naksusta
 
-Jos ongelma ei selviä näiden tulosteiden ja tämän FAQin avulla, ota yhteyttä Abitti-tukeen. Asian selvittämistä helpottaa, jos lähetät saman tien `naksu_lastlog.txt` ja mahdolliset kuvankaappaukset virheilmoituksista.
+Jos ongelma ei selviä näiden tulosteiden ja tämän FAQin avulla, ota yhteyttä Abitti-tukeen. Asian selvittämistä helpottaa, jos lähetät saman tien `naksu_lastlog.txt` ja mahdolliset kuvankaappaukset virheilmoituksista. Lokit saat lähtemään myös Naksun toiminnolla "Näytä hallintaominaisuudet" > "Lähetä lokitiedot Abitti-tukeen".
 
 ## VT-x/AMD-V is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
 
