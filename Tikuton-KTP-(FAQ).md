@@ -29,6 +29,15 @@ VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap,
 
 Koneen BIOS-asetuksissa ei ole virtualisointituki päällä. Tarkat ohjeet päälle laittamiseen riippuvat koneen mallista, yleisellä tasolla menemällä bootin yhteydessä biosiin ja vaihtamalla ko. asetus tyypillisesti "Processor"-kohdan alta. Asetuksen nimi voi olla esimerkiksi "Intel Virtualization Technology", "Intel VT", "AMD-V" tai "Virtualization Extensions"
 
+## Windows: Naksu väittää, että Hyper-V on päällä
+
+Windowsin Hyper-V on joskus vaikea kytkeä pois päältä. Vaivannäkö kuitenkin kannattaa, koska Hyper-V ja siihen liittyvät toiminnot voivat haitata virtuaalikoneen toimintaa. Kokeile seuraavia:
+
+ 1. Avaa Windowsin komentorivityökalu (Win+R) ja anna komento "optionalfeatures". Poista tarvittaessa ruksi kohtien "Hyper-V" -alkuisten rivien kohdalta. Boottaa kone muutosten jälkeen. Kokeile käynnistää Naksu.
+ 1. Klikkaa näytön vasemman alanurkan Windows-kuvaketta hiiren oikealla painikkeella ja valitse "Windows PowerShell (admin)". Anna komento "Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All". Boottaa kone ja kokeile käynnistää Naksu.
+ 1. Avaa Windowsin asetukset (Win+I) ja valitse "Settings" > "Open Windows Security". Valitse vasemmalta "Windows Security" ja oikealta "Open Windows Security". Valitse ponnahdusikkunasta "Device Security" > "Core isolation details". Kytke Core Isolation -otsikon alta "Memory integrity" pois päältä. Boottaa kone ja kokeile käynnistää Naksu.
+ 1. Avaa Windowsin komentorivityökalu (Win+R) ja anna komento "gpedit.msc". Mene ikkunaan "Local Group Policy Editor" ja etsi vasemmasta puuvalikosta "Computer Configuration" > "Administrative Templates" > "System" > "Device Guard". Aseta "Turn on Virtualization Based Security" tilaan "Disabled". Boottaa kone ja kokeila käynnistää Naksu.
+
 ## Miksi isäntäpalvelinta ei saa liittää keskitettyyn ylläpitoon?
 
 Ylioppilaskokeen aikana isäntäkoneen halutaan olevan mahdollisimman stabiili. Valvojien kauhu on se, että isäntäkone alkaa asentelemaan päivityksiä kesken ylioppilaskokeen. Tämän vuoksi konetta ei saa liittää mihinkään työasemien hallintajärjestelmään, jollainen myös Microsoftin Active Directory on.
