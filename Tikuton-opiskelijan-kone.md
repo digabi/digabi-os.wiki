@@ -88,7 +88,14 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
   # Clean up
   rm -fR $TEMP_PATH
   ```
-
+  Vaihtoehtoinen esimerkinomainen menettely Windows-koneella ilman WSL-tilaa, kun koneelle on asennettu [7-zip](https://www.7-zip.org/):
+  ```
+  "\Program Files\7-Zip\7z.exe" x koe-etcher.zip
+  "\Program Files\7-Zip\7z.exe" -aou x ytl\koe.img
+  "\Program Files\7-Zip\7z.exe" x 1.primary.fat
+  "\Program Files\7-Zip\7z.exe" x -oefi\ 0.primary.img
+  ```
+   
 Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kopioitava koneen sisäisen levyn jollekin levyosiolle hakemistoon `/live` (siis levyn juureen). Osion tiedostojärjestelmä voi olla esim. VFAT, ext2-4 tai NTFS. Abitin päivitys uuteen versioon tarkoittaa `live/` -hakemiston korvaamista uuden version levynkuvasta puretulla hakemistolla.
 
 Hakemisto `efi/` sisältää EFI-osiolle kopioitavat tiedostot. Näitä tarvitaan, jos käynnistettävä käyttöjärjestelmä valitaan koneen EFI-valikolla.
