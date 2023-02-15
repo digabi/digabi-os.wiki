@@ -96,7 +96,7 @@ Skripti toimii useimmissa Linuxeissa ja Windowsin WSL:ssa.
   "\Program Files\7-Zip\7z.exe" x -oefi\ 0.primary.img
   ```
    
-Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kopioitava koneen sisäisen levyn jollekin levyosiolle hakemistoon `/live` (siis levyn juureen). Osion tiedostojärjestelmä voi olla esim. VFAT, ext2-4 tai NTFS. Abitin päivitys uuteen versioon tarkoittaa `live/` -hakemiston korvaamista uuden version levynkuvasta puretulla hakemistolla.
+Hakemisto `live/` sisältää nyt kaikki Abitin tarvitsemat tiedostot. Ne on kopioitava koneen sisäisen levyn jollekin levyosiolle hakemistoon `/live` (siis levyn juureen). Osion tiedostojärjestelmä voi olla esim. VFAT tai ext2-4 (NTFS ei toimi lokakuun 2022 jälkeen julkaistuilla Abitti-versioilla). Abitin päivitys uuteen versioon tarkoittaa `live/` -hakemiston korvaamista uuden version levynkuvasta puretulla hakemistolla.
 
 Hakemisto `efi/` sisältää EFI-osiolle kopioitavat tiedostot. Näitä tarvitaan, jos käynnistettävä käyttöjärjestelmä valitaan koneen EFI-valikolla.
 
@@ -117,11 +117,11 @@ Tämä vaihtoehto sopii Abitin asentamiseksi Windows 11:n rinnalle, koska
       * `Enter the amount of space to shrink in MB`: `16342` (vastaa 16 gigan USB-muistia)
       * `Shrink`
 
-     Nyt näet hallinnassa uuden osion (`Unallocated`). Tee sille NTFS-levyjärjestelmä ja anna sille vapaa levyasemakirjain (esimerkissä E):
+     Nyt näet hallinnassa uuden osion (`Unallocated`). Tee sille FAT-levyjärjestelmä ja anna sille vapaa levyasemakirjain (esimerkissä E):
       * `Unallocated` > klikkaa oikealla > `New Simple Volume`
       * `Assign the following drive letter`: `E` (tämä voi olla mikä tahansa)
       * `Format this volumen with the following settings`:
-        *  `File system`: `NTFS` (näin voit säätää käyttöoikeuksia estää tavallista käyttäjää muokkaamassa levyllä olevia tiedostoja)
+        *  `File system`: `FAT` (NTFS ei toimi lokakuun 2022 jälkeen julkaistuilla Abitti-versioilla)
         *  `Volume label`: `Abitti` (tämä voi olla mikä tahansa)
         *  `Perform a quick format`: valittuna
         * `Enable file and folder compression`: ei valittuna
@@ -131,7 +131,7 @@ Tämä vaihtoehto sopii Abitin asentamiseksi Windows 11:n rinnalle, koska
      Varsinainen Abitti on hakemiston `live` sisältämissä tiedostoissa. Saat `live`-hakemiston tiedostot yllä olevien ohjeiden mukaan.
 
      `live`-hakemiston sisältämien tiedostojen päivitys päivittää Abitin.
-       * Kopioi `live` -hakemisto tekemällesi uudelle NTFS-levylle (esimerkissä `E:`). Hakemiston on oltava levyn juuressa ja sen nimen on oltava nimenomaan `live`.
+       * Kopioi `live` -hakemisto tekemällesi uudelle levylle (esimerkissä `E:`). Hakemiston on oltava levyn juuressa ja sen nimen on oltava nimenomaan `live`.
 
   1. Kopioi EFI-käynnistystiedostot paikalleen
 
@@ -263,7 +263,7 @@ Vaihtoehdossa Windows ei käynnisty SecureBootilla, joten tämä ohje ei sovi Wi
 Jos koneessa on kaksi fyysistä levyä, voidaan Abitti asentaa myös omalle levylleen. Toinen levy voi olla esim. M.2-ssd-levy ensisijaisen käyttöjärjestelmän sisältävän SATA-levyn rinnalla. Toinen kiintolevyn jätetään tässä ohjeessa vain Abitin käyttöön, joten se voi olla kooltaan hyvin pieni (esim. 16 Gt).
 
 Asennus tehdään kuten yllä:
- * rinnakkaiselle levylle tehdään levyjärjestelmä, jota ensisijainen käyttöjärjestelmä tukee (esim. ext4 tai NTFS)
+ * rinnakkaiselle levylle tehdään levyjärjestelmä, jota ensisijainen käyttöjärjestelmä tukee (esim. ext4 tai FAT)
  * levyjärjestelmälle tehdään hakemistot `/grub` ja `/live`, joihin luodaan yllä olevan ohjeen mukainen sisältö
  * bootloader konfiguroidaan yllä olevan ohjeen mukaisesti
 
