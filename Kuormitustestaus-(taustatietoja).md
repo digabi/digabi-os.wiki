@@ -87,17 +87,17 @@ Tee näin:
  1. Avaa koetilan varapalvelimella `sync`-väliehti
  1. Avaa molempiin uusi terminaali-ikkuna painamalla `Ctrl-Shift-T`
  1. Anna koetilan palvelimella komento `iperf3 -s`
- 1. Anna koetilan varapalvelimella komento `iperf3 -c 10.10.0.1`, jolloin varapalvelin alkaa lähettää dataa palvelimelle. Kiinnostava sarake on `Bitrate`. 1 gigabitin verkolla siedettävät nopeudet ovat noin 700 Mbit sekunnissa.
- 1. Anna sen jälkeen koetilan varapalvelimella komento `iperf3 -c 10.10.0.1 -R`, jolloin palvelin alkaa lähettää dataa varapalvelimelle. 
+ 1. Anna koetilan varapalvelimella komento `iperf3 -c 10.10.0.11`, jolloin varapalvelin alkaa lähettää dataa palvelimelle. Kiinnostava sarake on `Bitrate`. 1 gigabitin verkolla siedettävät nopeudet ovat noin 700 Mbit sekunnissa.
+ 1. Anna sen jälkeen koetilan varapalvelimella komento `iperf3 -c 10.10.0.11 -R`, jolloin palvelin alkaa lähettää dataa varapalvelimelle. 
 
 Vaikka normaalikokeessa dataa siirretään nimenomaan palvelimelta varapalvelimelle, kannattaa nopeudet testata molempiin suuntiin. Voihan olla, että varapalvelinta tarvitaan ihan oikeasti.
 
 Tässä esimerkkitulostus palvelimien välillä olevalla suoralla kaapelilla 1 gigabitin verkkokorteilla:
 
 ```
-igabi@ktp2:~$ iperf3 -c 10.10.0.1
-Connecting to host 10.10.0.1, port 5201
-[  5] local 10.10.0.2 port 34994 connected to 10.10.0.1 port 5201
+digabi@ktp2:~$ iperf3 -c 10.10.0.11
+Connecting to host 10.10.0.11, port 5201
+[  5] local 10.10.0.12 port 34994 connected to 10.10.0.11 port 5201
 [ ID] Interval           Transfer     Bitrate         Retr  Cwnd
 [  5]   0.00-1.00   sec  87.5 MBytes   733 Mbits/sec    0   67.0 KBytes       
 [  5]   1.00-2.00   sec  90.6 MBytes   761 Mbits/sec    0   67.0 KBytes       
