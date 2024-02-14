@@ -35,3 +35,7 @@ Jos Network Managerille (NM) antaa langattoman verkon salasanan tai liittää ko
     1. Kirjoita esiin tulevaan ikkunaan `nmcli radio wifi off`
     1. Klikkaa "Käynnistä"
  1. Käynnistä kone uudelleen. Bootin jälkeen kone ei enää muista valittuja verkkoja tai salasanoja.
+
+## Kone ei käynnisty Abitti-tikulta vaan sanoo "Selected boot image did not authenticate"
+
+Kokeile kytkeä koneen BIOS/UEFI/SecureBoot-asetuksista päälle varmenne `MS UEFI CA`.
